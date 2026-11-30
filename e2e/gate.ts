@@ -1119,8 +1119,15 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await scanAt('the two-release intersection attack and the DP contrast');
 
   await page.click('#dial-mean');
-  await expect(page.locator('#dial-mean-out .verdict--ok')).toContainText('the division was free');
-  await scanAt('post-processing is free');
+  // 5bcf928 replaced the headline "Total eps spent: N — the division was free"
+  // with the precise statement, because "free" alone invites the reading that
+  // post-processing can make an unprotected release private. Assert the
+  // correction, including the half that says what it cannot do.
+  const postProcessing = page.locator('#dial-mean-out .verdict--ok');
+  await expect(postProcessing).toContainText('Two releases, followed by division');
+  await expect(postProcessing).toContainText('adds no privacy cost');
+  await expect(postProcessing).toContainText('cannot make unprotected releases private');
+  await scanAt('post-processing adds no privacy cost');
 
   await expect(page.locator('#bud-composition .chart')).toBeVisible();
   await expect(page.locator('#dep-table .data-table')).toBeVisible();
