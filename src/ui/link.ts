@@ -119,7 +119,7 @@ export function readout(): HTMLElement {
         stat(
           'One release would cost',
           `${num(cost.total, 3)} of ${num(cost.budget, 2)}`,
-          cost.wouldRefuse ? 'over budget — would be refused' : `by ${cost.rule} composition`,
+          cost.wouldRefuse ? 'discrete Laplace, over budget — would be refused' : `discrete Laplace by ${cost.rule} composition`,
         ),
       ],
       'The current privacy parameters and what they cost',

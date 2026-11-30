@@ -15,11 +15,10 @@
  * likelihood ratio would be infinite rather than e^ε: no privacy at all, from a
  * step that looks like a rendering detail.
  *
- * Rounding costs one grid step of sensitivity (two nearby reals can round to
- * lattice points one step further apart than they started), so the per-step
- * privacy parameter is ε/(gridSteps + 1) rather than ε/gridSteps. Conservative
- * on purpose: the released answer is slightly noisier than strictly required,
- * never slightly less private.
+ * The lattice records a conservative rounded sensitivity of gridSteps + 1
+ * steps. Discrete Laplace splits ε over that bound. The Gaussian seeds its
+ * variance with continuous calibration and the dial evaluates the discrete
+ * privacy loss separately at the lattice's conservative shift.
  *
  * The lattice is a consequence of the *sampler*, not of the query, so the two
  * modes that do not use an integer sampler — the exact answer and the textbook
@@ -60,7 +59,7 @@ export interface Lattice {
   readonly grid: number;
   /** The worst-case gap, in lattice steps, between neighbouring databases. */
   readonly shift: number;
-  /** The per-lattice-step privacy parameter handed to the sampler. */
+  /** The per-step privacy parameter for the discrete Laplace sampler. */
   readonly gamma: Rational;
   /** True when the true answer had to be rounded onto the lattice. */
   readonly rounds: boolean;
@@ -104,6 +103,11 @@ export function latticeVariance(sigmaSteps: number): Rational {
   return rat(BigInt(Math.ceil(v * 10_000)), 10_000n);
 }
 
+/** The same rational variance in lattice units that the release sampler uses. */
+export function gaussianLatticeVariance(spec: MechanismSpec): Rational {
+  return latticeVariance(gaussianSigma(spec) / lattice(spec).grid);
+}
+
 /** Only the exact integer samplers need the answer snapped onto a lattice. */
 function usesLattice(kind: MechanismKind): boolean {
   return kind === 'discrete-laplace' || kind === 'discrete-gaussian';
@@ -126,7 +130,7 @@ export function release(rng: Rng, spec: MechanismSpec, trueValue: number): Relea
       scale = laplaceScale(spec);
       break;
     case 'discrete-gaussian':
-      noise = lat.grid * sampleDiscreteGaussian(rng, latticeVariance(gaussianSigma(spec) / lat.grid));
+      noise = lat.grid * sampleDiscreteGaussian(rng, gaussianLatticeVariance(spec));
       scale = gaussianSigma(spec);
       break;
     case 'continuous-laplace':

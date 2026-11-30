@@ -55,9 +55,30 @@ export function sampleDiscreteGaussian(rng: Rng, sigma2: Rational): number {
  * Pr[X = x] for the discrete Gaussian, normalised over a window wide enough
  * that the omitted tail is far below display precision. Used for drawing only.
  */
-export function discreteGaussianPmf(sigma: number, x: number): number {
+export function discreteGaussianMass(sigma: number): (x: number) => number {
   const half = Math.max(8, Math.ceil(8 * sigma));
+  const weight = (x: number): number => Math.exp(-0.5 * (x / sigma) ** 2);
   let z = 0;
-  for (let k = -half; k <= half; k++) z += Math.exp(-(k * k) / (2 * sigma * sigma));
-  return Math.exp(-(x * x) / (2 * sigma * sigma)) / z;
+  for (let k = -half; k <= half; k++) z += weight(k);
+  return (x: number): number => weight(x) / z;
+}
+
+export function discreteGaussianPmf(sigma: number, x: number): number {
+  return discreteGaussianMass(sigma)(x);
+}
+
+/**
+ * Numerical δ at the declared maximum integer shift (CKS, §2.2, Theorem 7).
+ * Symmetry gives the same excess in both directions. Sum P minus exp(ε)Q
+ * over outputs whose log ratio is above ε. The distant tail is omitted.
+ */
+export function discreteGaussianDelta(sigma: number, shift: number, eps: number): number {
+  const mass = discreteGaussianMass(sigma);
+  const threshold = (eps * sigma ** 2) / shift - shift / 2;
+  let excess = 0;
+  for (let k = Math.floor(threshold) + 1; k <= Math.ceil(10 * sigma) + shift; k++) {
+    const logRatio = (shift * (k + shift / 2)) / sigma ** 2;
+    excess += mass(k) * -Math.expm1(Math.min(0, eps - logRatio));
+  }
+  return excess;
 }
