@@ -16,9 +16,6 @@ concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == 'd53a264e9d7e3807b33cebbe56cd18c8c0482253' }}
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,54 +24,21 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - name: Verify the reviewed parent and source files
-        if: env.REVIEWED_FIX == 'true'
-        run: |
-          set -eu -o pipefail
-          test "$(git rev-parse HEAD^)" = 'd53a264e9d7e3807b33cebbe56cd18c8c0482253'
-          changed=$(git diff --name-only HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml')
-          test "$changed" = "$(printf '%s\n' README.md TEACHING.md e2e/student-dial.spec.ts src/dp/discrete-gaussian-delta.test.ts src/dp/discrete.ts src/dp/mechanism.ts src/ui/dial.ts src/ui/link.ts)"
-          sha256sum --check <<'SUMS'
-          848d7b6ab4968d98da118be8d26d818a1f19abefc0d532949190259c2bc965b3  README.md
-          e4bd79e8b86eea1f881abd43b67b44fe2d642127807bff51af39197e157a7bcd  TEACHING.md
-          9b6387beae96c88ae17e9f608159f0b2a1728439d14e27b0e7b6642c4b1db9bc  e2e/student-dial.spec.ts
-          3efd8d74e3d5333bb898969b1df928d4ad56973208b08ca10759286f2af972ed  src/dp/discrete-gaussian-delta.test.ts
-          eb5afd0f5cce087292717d87179f29b36d777c69581d2d1ebdfc5cd0473e302f  src/dp/discrete.ts
-          9ccba9ca09697c33846f74c5b5f2305bf7e065a182d69493e012aa92f2a68b42  src/dp/mechanism.ts
-          607a72cae2685665809f4169e7be9276900e92e545a85dfffce1fdd6c22176b6  src/ui/dial.ts
-          9a9f516cea1b5fb31836030369c21577c7f9740815ca2c0dbb9928865499c8d6  src/ui/link.ts
-          SUMS
       - uses: actions/setup-node@v7
         with:
-          node-version: ${{ env.REVIEWED_FIX == 'true' && '24' || '22' }}
+          node-version: 22
           cache: npm
       - run: npm ci
       - name: Unit tests (Vitest — samplers, mechanisms, composition, reference values)
-        if: env.REVIEWED_FIX != 'true'
         run: npm test
-      - name: Focused Gaussian, discrete-mechanism and ledger checks
-        if: env.REVIEWED_FIX == 'true'
-        run: npx --no-install vitest run src/dp/discrete-gaussian-delta.test.ts src/dp/discrete.test.ts src/dp/gaussian.test.ts src/dp/mechanism.test.ts src/dp/composition.test.ts src/dp/guarantee.test.ts src/dp/normal.test.ts src/ui/ledger.test.ts
       - name: Mutation gate (clean baseline, named owning tests; geo and release criteria)
-        if: env.REVIEWED_FIX != 'true'
         run: npm run test:mutations
       - name: Build (typecheck gates the build)
         run: npm run build
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
       - name: Accessibility gate (axe-core, WCAG A/AA, pinned dark theme at desktop and phone widths)
-        if: env.REVIEWED_FIX != 'true'
         run: npm run test:a11y
-      - name: Check the reviewed student controls and scoped accessibility
-        if: env.REVIEWED_FIX == 'true'
-        run: npx --no-install playwright test --workers=1 e2e/student-dial.spec.ts e2e/claims.spec.ts -g 'Gaussian dial|dial scopes|privacy dial'
-      - name: Compare the complete site with the reviewed build
-        if: env.REVIEWED_FIX == 'true'
-        working-directory: dist
-        run: |
-          set -eu -o pipefail
-          actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
-          test "${actual%% *}" = '5dd13f7d2ed571409d311cadb1ddbd27b9034bf624b605e21978fd08a8347c90'
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
