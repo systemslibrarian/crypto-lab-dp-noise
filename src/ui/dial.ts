@@ -196,6 +196,14 @@ function renderReadout(spec: MechanismSpec, queryId: string): void {
 
   out.append(el('p', { class: 'note', text: `Where Δ comes from: ${q.sensitivityWhy}` }));
 
+  if (spec.kind === 'discrete-gaussian') {
+    out.append(el('p', {
+      class: 'note',
+      text: 'Continuous Gaussian comparison. Suppose two possible true answers differ by one standard deviation of the noise. A midpoint threshold gives about a 31% false-positive rate and a 31% false-negative rate. Rare extreme answers can carry much more evidence. The two error rates explain a threshold in the continuous model. The dial samples a discrete Gaussian and reports its own δ estimate.',
+    }));
+  }
+
+
   // A real approximation, so it is disclosed wherever it applies — but it is
   // an implementation caveat rather than part of the lesson, so it is staged
   // behind a summary that says plainly that it is there.

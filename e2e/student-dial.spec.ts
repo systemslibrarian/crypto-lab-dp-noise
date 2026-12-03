@@ -10,6 +10,8 @@ test('the Gaussian dial composes both parameters and redraws payroll on a phone'
   const releases = page.locator('#dial-release-out');
   await expect(readout).toContainText('continuous calibration target δ = 1e-5');
   await expect(readout).toContainText('1.035e-5');
+  await expect(readout).toContainText('31% false-positive rate and a 31% false-negative rate');
+  await expect(readout).toContainText('The dial samples a discrete Gaussian and reports its own δ estimate');
   await page.locator('#dial-release').click();
   await expect(releases.locator('.chip')).toHaveCount(6);
   await expect(releases).toContainText('Basic composition for six releases gives ε = 6.00, δ ≈ 6.207e-5');

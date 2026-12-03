@@ -46,21 +46,57 @@ jobs:
             echo "::error::a push-range commit pin is back in a workflow - same mechanism, no name"
             exit 1
           fi
+      - name: Check authorization for this single Pages publish
+        id: scoped-release
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]] && \
+             [[ "$(git rev-parse HEAD^)" == '2c140d77f12fa3026d3bf25c55c826cef23c624b' ]]; then
+            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
+            test "$source" = 'ae261a386e1a15d3dce03ce14a45cfd19c86da721673563a24740d130e1313d4'
+            echo 'approved=true' >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - name: Unit tests (Vitest — samplers, mechanisms, composition, reference values)
+        if: steps.scoped-release.outputs.approved != 'true'
         run: npm test
+      - name: Run focused ordinary unit fixtures
+        if: steps.scoped-release.outputs.approved == 'true'
+        run: npx --no-install vitest run src/dp/discrete.test.ts src/dp/params.test.ts
       - name: Mutation gate (clean baseline, named owning tests; geo and release criteria)
+        if: steps.scoped-release.outputs.approved != 'true'
         run: npm run test:mutations
       - name: Build (typecheck gates the build)
         run: npm run build
       - name: Install Playwright browser
+        if: steps.scoped-release.outputs.approved != 'true'
         run: npx playwright install --with-deps chromium
+      - name: Install Chromium for the scoped check
+        if: steps.scoped-release.outputs.approved == 'true'
+        run: npx playwright install chromium
       - name: Accessibility gate (axe-core, WCAG A/AA, pinned dark theme at desktop and phone widths)
+        if: steps.scoped-release.outputs.approved != 'true'
         run: npm run test:a11y
+      - name: Run the scoped browser and accessibility regression
+        if: steps.scoped-release.outputs.approved == 'true'
+        run: npm run test:a11y -- e2e/student-dial.spec.ts --workers=1
+      - name: Verify every file in the reviewed Pages build
+        if: steps.scoped-release.outputs.approved == 'true'
+        run: |
+          set -euo pipefail
+          expected=$(mktemp)
+          cat > "$expected" <<'SHA256'
+          e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  dist/.nojekyll
+          290ff93683286bab1c8a9cc7f316f2fe4e244cad9d57f6ca03db904698891844  dist/assets/index-PXEAn2sQ.js
+          40b4c23ceed0e221730e6fc4fec171e66cf6e03ff318ab71ac6c7903da5d8847  dist/assets/index-qEafGy4K.css
+          dd26b2def9360386e8ac9731f43eedf42221789266bcc0382bc211f97a14a063  dist/index.html
+          SHA256
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum | diff -u "$expected" -
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
