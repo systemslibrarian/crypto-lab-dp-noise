@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "measuredUtc": "2026-12-12T08:55:25Z",
+  "baselineCommit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+  "measurement": "Raw file bytes and gzipSync bytes for the production build outputs. Initial excludes the lazy runtime chunk and every pyodide asset.",
+  "baselineInitial": {
+    "files": [
+      "index.html",
+      "assets/index-CE-4-KIq.js",
+      "assets/index-qEafGy4K.css"
+    ],
+    "rawBytes": 216958,
+    "gzipBytes": 72834
+  },
+  "currentInitial": {
+    "files": [
+      "index.html",
+      "assets/index-Df0bBxoi.js",
+      "assets/index-FpVegv8d.css"
+    ],
+    "rawBytes": 316300,
+    "gzipBytes": 101373
+  },
+  "initialDifference": {
+    "rawBytes": 99342,
+    "gzipBytes": 28539
+  },
+  "deferredRuntime": {
+    "files": [
+      "assets/runtime-BkUHaJAM.js",
+      "pyodide/pyodide.mjs",
+      "pyodide/pyodide.asm.mjs",
+      "pyodide/python_stdlib.zip",
+      "pyodide/pyodide.asm.wasm"
+    ],
+    "rawBytes": 13437756,
+    "gzipBytes": 6325848
+  }
+}
