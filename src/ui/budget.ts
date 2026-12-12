@@ -15,8 +15,9 @@
 import { averagingAttack } from '../dp/attack';
 import { advancedComposition, basicComposition, type Spend } from '../dp/composition';
 import { EMPLOYEES, queryById, sumSalary } from '../dp/database';
-import { laplaceScale, release, type MechanismSpec } from '../dp/mechanism';
+import { laplaceScale, lattice, release, type MechanismSpec } from '../dp/mechanism';
 import { epsAt, EPS_LADDER } from '../dp/params';
+import { toNumber } from '../dp/rational';
 import { chart, chartData, legend } from './chart';
 import { byId, chunked, clear, compactMoney, el, layered, money, num, scroller, stat, statRow, verdict } from './dom';
 import { charge, DELTA_PRIME, onLedgerChange, resetLedger, sessionLedger, setBudget } from './ledger';
@@ -368,7 +369,11 @@ function renderAveraging(
 ): void {
   if (!steps.length) return;
   const b = laplaceScale(spec);
-  const theory: [number, number][] = steps.map((s) => [s.n, (b * Math.SQRT2) / Math.sqrt(s.n)]);
+  const continuousReference: [number, number][] = steps.map((s) => [s.n, (b * Math.SQRT2) / Math.sqrt(s.n)]);
+  const lat = lattice(spec);
+  const geometricRatio = Math.exp(-toNumber(lat.gamma));
+  const discreteStdDev = lat.grid * Math.sqrt(2 * geometricRatio) / (1 - geometricRatio);
+  const discreteToContinuous = discreteStdDev / (b * Math.SQRT2);
   const last = steps[steps.length - 1];
 
   const mount = byId('avg-chart');
@@ -377,14 +382,14 @@ function renderAveraging(
     chart({
       ariaLabel:
         'Absolute error of the running average against the number of queries asked, on logarithmic axes, next to the ' +
-        'predicted 1/√n curve.',
+        'continuous-Laplace reference standard-deviation curve.',
       xLabel: 'queries asked',
       yLabel: 'error in the running average ($)',
       yLog: true,
       yMin: 100,
       series: [
         { id: 'err', label: 'measured', kind: 'line', style: 'a', points: steps.map((s) => [s.n, Math.max(100, s.absError)]) },
-        { id: 'theory', label: 'predicted', kind: 'line', style: 'b', points: theory },
+        { id: 'theory', label: 'continuous reference σ', kind: 'line', style: 'b', points: continuousReference },
       ],
       height: 230,
       padLeft: 74,
@@ -392,11 +397,11 @@ function renderAveraging(
     }),
     legend([
       { label: 'how far the running average is from the truth', style: 'a', kind: 'line' },
-      { label: 'the 1/√n the theory predicts (b√2/√n)', style: 'b', kind: 'line' },
+      { label: 'continuous-Laplace reference σ (b√2/√n)', style: 'b', kind: 'line' },
     ]),
     chartData({
-      caption: 'Error of the running average as queries accumulate, measured against the 1/√n prediction.',
-      headers: ['Queries asked', 'Running average', 'Error', 'Predicted error', 'ε spent'],
+      caption: 'Error of the running average as queries accumulate, beside the continuous-Laplace 1/√n reference.',
+      headers: ['Queries asked', 'Running average', 'Error', 'Continuous reference σ', 'ε spent'],
       rows: steps
         .filter((_, i) => i % Math.max(1, Math.ceil(steps.length / 14)) === 0 || i === steps.length - 1)
         .map((s) => [
@@ -408,7 +413,7 @@ function renderAveraging(
         ]),
       trend:
         'The error column falls by roughly a factor of ten for every hundredfold increase in queries asked, tracking ' +
-        'the predicted column, while the ε column rises linearly.',
+        'the reference column’s rate, while the ε column rises linearly.',
       notice:
         'Read the error and the ε columns together, and keep them apart: the error is what this run actually gave ' +
         'away, and ε is only the bound composition can still promise. The attacker’s accuracy improves without ' +
@@ -416,10 +421,11 @@ function renderAveraging(
         'that ever stops it is a budget that refuses. That is the argument for composition accounting, stated as ' +
         'two columns.',
       sampled:
-        `The "error" column is one real run of the exact sampler and will differ every time; the "predicted" column ` +
-        `is the closed form b√2/√n with b = ${money(b)} and does not vary. Expect the measured column to wander ` +
-        `around the prediction rather than sit on it — a single run that tracked the theory exactly would be the ` +
-        `suspicious outcome.`,
+        `The "error" column is one real run of the exact lattice sampler and will differ every time; the reference ` +
+        `column is the continuous-Laplace standard deviation b√2/√n with b = ${money(b)}. It is not the exact ` +
+        `lattice standard deviation: at these parameters the latter is ${num(discreteToContinuous, 6)} times larger. ` +
+        `The measured error may land above or below either standard deviation; the comparison is about the 1/√n rate, ` +
+        `not an upper bound on every run.`,
     }),
   );
 
@@ -430,7 +436,7 @@ function renderAveraging(
       [
         stat('Queries asked', num(last.n), `of ${num(total)}`),
         stat('Running average', money(last.estimate), `true value ${money(trueValue)}`),
-        stat('Error', money(last.absError), `one answer alone: about ${money(b)}`),
+        stat('Error', money(last.absError), `continuous one-answer absolute-error reference: ${money(b)}`),
         stat('ε spent', num(last.epsSpent, 1), `${epsEach} per query, basic composition bound`),
       ],
       'The averaging attack in progress',

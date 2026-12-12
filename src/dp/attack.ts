@@ -64,8 +64,8 @@ export interface AveragingResult {
   readonly finalEstimate: number;
   readonly finalAbsError: number;
   readonly epsSpent: number;
-  /** b·√2/√n — the standard deviation the averaged estimate should have. */
-  readonly predictedStdDev: number;
+  /** b·√2/√n — the continuous-Laplace reference standard deviation. */
+  readonly continuousLaplaceReferenceStdDev: number;
 }
 
 /**
@@ -102,6 +102,6 @@ export function averagingAttack(
     finalEstimate: last,
     finalAbsError: Math.abs(last - trueValue),
     epsSpent: n * epsPerQuery,
-    predictedStdDev: (b * Math.SQRT2) / Math.sqrt(n),
+    continuousLaplaceReferenceStdDev: (b * Math.SQRT2) / Math.sqrt(n),
   };
 }

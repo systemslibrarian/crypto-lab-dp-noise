@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { averagingAttack, differencingAttack } from './attack';
 import { EMPLOYEES, sumSalary, TARGET_ID, target } from './database';
-import { lattice, type MechanismSpec } from './mechanism';
+import { laplaceScale, lattice, type MechanismSpec } from './mechanism';
 import { epsAt, EPS_LADDER } from './params';
+import { toNumber } from './rational';
 import { seededRng } from './rng';
 
 const spec = (eps: string, kind: MechanismSpec['kind'] = 'discrete-laplace'): MechanismSpec => ({
@@ -64,14 +65,23 @@ describe('the differencing attack', () => {
 });
 
 describe('the averaging attack', () => {
-  it('converges on the true answer at the rate the theory predicts', () => {
+  it('distinguishes the exact lattice deviation from the continuous reference', () => {
+    const mechanism = spec('0.5');
+    const lat = lattice(mechanism);
+    const p = Math.exp(-toNumber(lat.gamma));
+    const exactLatticeStdDev = lat.grid * Math.sqrt(2 * p) / (1 - p);
+    const continuousReference = Math.SQRT2 * laplaceScale(mechanism);
+    expect(exactLatticeStdDev / continuousReference).toBeCloseTo(1.019995915, 9);
+  });
+
+  it('converges within the continuous-Laplace reference scale', () => {
     // Independent noise averages away at 1/√n. This is why a budget has to be
     // spent rather than merely displayed: without composition accounting, an
     // analyst re-asks the same question and the privacy simply evaporates.
     const rng = seededRng(71);
     const trueValue = sumSalary.run(EMPLOYEES);
     const r = averagingAttack(rng, spec('0.5'), trueValue, 2_000, 0.5);
-    expect(r.finalAbsError).toBeLessThan(4 * r.predictedStdDev);
+    expect(r.finalAbsError).toBeLessThan(4 * r.continuousLaplaceReferenceStdDev);
     expect(r.epsSpent).toBeCloseTo(1_000, 9);
   });
 

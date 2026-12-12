@@ -1,4 +1,7 @@
+import 'crypto-lab-hidden-bit/experiments/style.css';
 import './style.css';
+import { readingSectionMarkup } from './reading';
+import { mountDpNoiseChallenge } from './student-challenge';
 import { initBounds } from './ui/bounds';
 import { initBudget } from './ui/budget';
 import { initDefinition } from './ui/definition';
@@ -38,3 +41,22 @@ initDeployments();
 initGeo();
 initExit();
 initLink();
+
+mountDpNoiseChallenge(document.getElementById('challenge') as HTMLElement);
+
+const reading = document.getElementById('lecture-reading');
+if (reading) {
+  const fragment = new DOMParser().parseFromString(`<body>${readingSectionMarkup()}</body>`, 'text/html');
+  reading.replaceChildren(...Array.from(fragment.body.childNodes));
+}
+
+const challengeHashes = new Set(['#challenge', '#student-adversary', '#attack-challenge']);
+function activateChallengeHash(): void {
+  const sharedProgram = location.hash.startsWith('#share=');
+  if (!sharedProgram && !challengeHashes.has(location.hash)) return;
+  if (!sharedProgram && location.hash !== '#challenge') history.replaceState(null, '', '#challenge');
+  requestAnimationFrame(() => document.getElementById('challenge')?.scrollIntoView({ block: 'start' }));
+}
+
+window.addEventListener('hashchange', activateChallengeHash);
+activateChallengeHash();

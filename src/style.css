@@ -10,6 +10,10 @@
   --bg-2: #171016;
   --panel: #1a111a;
   --panel-2: #211621;
+  --surface: var(--panel);
+  --surface-2: var(--panel-2);
+  --surface-3: #2b1c2a;
+  --bg-raised: var(--bg-2);
   --border: #3d2637;
   --border-strong: #573950;
   --control-border: #8a6280; /* select/text-field boundary: >=3.4:1 on panels and field fill (SC 1.4.11) */
@@ -19,6 +23,7 @@
   --text-muted: #bda6b3;
 
   --accent: #ec4899;
+  --accent-hover: #ff6aad;
   --accent-ink: #2b0416;
   --accent-soft: #35182a;
   /* Link ink for a link that lands INSIDE a verdict. --accent was chosen
@@ -52,6 +57,10 @@
   --bg-2: #f6eaf1;
   --panel: #ffffff;
   --panel-2: #fbf1f6;
+  --surface: var(--panel);
+  --surface-2: var(--panel-2);
+  --surface-3: #f3e2eb;
+  --bg-raised: var(--bg-2);
   --border: #e0c8d6;
   --border-strong: #bf9bad;
   --control-border: #936780; /* select/text-field boundary: >=4:1 on panels and field fill (SC 1.4.11) */
@@ -61,6 +70,7 @@
   --text-muted: #5c414e;
 
   --accent: #a4114f;
+  --accent-hover: #83103f;
   --accent-ink: #ffffff;
   /* Light needs no separate value: the verdict tints here are 12% of a hue over
      a near-white --bg-2, so they stay light, and --accent measures 5.26:1 on
@@ -207,6 +217,73 @@ body {
 .cl-hero-why-label{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--accent);}
 .cl-hero-why-text{margin:.35rem 0 0;font-size:.95rem;line-height:1.5;}
 @media (max-width:640px){.cl-hero{flex-direction:column;}.cl-hero-why{flex-basis:auto;width:100%;}.cl-hero-main{flex-basis:auto;min-width:0;}}
+
+.challenge-callout {
+  margin: 0 0 clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
+
+#app .challenge-callout a {
+  display: block;
+  padding: 0.85rem 1rem;
+  color: var(--text);
+  font: 700 0.92rem/1.5 var(--mono);
+}
+
+.challenge-host {
+  padding: 0;
+  overflow: clip;
+}
+
+.student-workspace {
+  --student-border-strong: var(--control-border);
+  --student-alarm-bg: #321815;
+  --student-alarm-ink: #ffd9d5;
+  --student-ok-bg: #10291f;
+  --student-ok-ink: #c9f8df;
+}
+
+:root[data-theme='light'] .student-workspace {
+  --student-alarm-bg: #fde7e6;
+  --student-alarm-ink: #6f0c15;
+  --student-ok-bg: #e5f5ed;
+  --student-ok-ink: #075333;
+}
+
+#lecture-reading {
+  padding-bottom: clamp(1.1rem, 3vw, 1.9rem);
+}
+
+#lecture-reading > p,
+#lecture-reading .reading-why {
+  color: var(--text-dim);
+}
+
+#lecture-reading .reading-list {
+  display: grid;
+  gap: 1rem;
+  padding-left: 1.4rem;
+}
+
+#lecture-reading .reading-list li {
+  line-height: 1.6;
+}
+
+#lecture-reading .reading-refs {
+  display: block;
+  color: var(--accent-hover);
+  font: 700 0.76rem/1.5 var(--mono);
+  letter-spacing: 0.04em;
+}
+
+#lecture-reading a,
+.scripture-footer a {
+  color: var(--accent-hover);
+  text-underline-offset: 2px;
+}
 
 /* ---------- layout primitives ---------- */
 

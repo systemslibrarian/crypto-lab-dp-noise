@@ -1254,4 +1254,23 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
 
   await openAllDisclosures(page);
   await scanAt('explore route, the finished page with every disclosure open');
+
+  // ── Shared Python Challenge: one completed experiment and one error ─────
+  // The runtime stays deferred until this point; every initial-load and exhibit
+  // scan above therefore also guards against an eager Pyodide fetch.
+  await page.selectOption('#student-exercise', 'epsilon-five');
+  await page.locator('#student-code').fill(
+    'def adversary(oracle) -> int:\n' +
+    '    view = oracle.challenge(None)\n' +
+    '    return 1 if view["release"] >= view["candidates"][1] else 0\n',
+  );
+  await page.locator('#student-trials').fill('10');
+  await page.click('#student-run');
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 180_000 });
+  await scanAt('Challenge completed with student-written Python');
+
+  await page.locator('#student-code').fill('def adversary(oracle) -> int:\n    return 2\n');
+  await page.click('#student-run');
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 180_000 });
+  await scanAt('Challenge wrong return type fails closed');
 }
