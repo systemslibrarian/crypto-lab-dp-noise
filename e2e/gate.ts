@@ -232,7 +232,16 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // named failure naming the locator.
   page.setDefaultTimeout(20_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+  await page.addInitScript((t) => {
+    // addInitScript also runs in the shared runner's opaque sandbox frame,
+    // where reading localStorage correctly raises a SecurityError. Theme state
+    // belongs to the top-level lab document only.
+    try {
+      if (window === window.top) localStorage.setItem('theme', t);
+    } catch {
+      // The sandbox must remain without allow-same-origin.
+    }
+  }, theme);
   /* Not page.goto: a suite that navigates and starts asserting cannot
    * tell this lab's server from anyone else's. See e2e/identity.ts. */
   await assertThisLab(page, '.');

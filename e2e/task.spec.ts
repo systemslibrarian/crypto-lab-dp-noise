@@ -214,7 +214,8 @@ test('every core conclusion is readable without the charts', async ({ page }) =>
   await expect(page.locator('#avg-out .verdict')).toContainText('recovered to within', { timeout: 60_000 });
   await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
   const avgData = page.locator('#avg-chart .data-details');
-  await expect(avgData).toContainText('Predicted error');
+  await expect(avgData).toContainText('Continuous reference σ');
+  await expect(avgData).toContainText('1.019996 times larger');
   await expect(avgData).toContainText('Sampled versus theoretical');
 });
 
