@@ -68,7 +68,7 @@ export function mountDpNoiseChallenge(panel: HTMLElement): void {
   mountStudentWorkspace(panel, {
     exercises: dpNoiseExercises,
     kind: 'Distinguish',
-    level: 'Intermediate',
+    level: 'Advanced',
     goal: 'Write a Python distinguisher and measure how epsilon changes what one noisy count reveals.',
     heading: 'Challenge',
     kicker: 'STUDENT-WRITTEN PYTHON',
