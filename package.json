@@ -10,6 +10,7 @@
     "test": "vitest run",
     "test:python": "python3 -m unittest discover -s python/tests -v",
     "test:mutations": "node scripts/mutations.mjs",
+    "test:student-mutations": "node mutations/check-student-challenge.mjs",
     "test:watch": "vitest",
     "test:a11y": "playwright test"
   },

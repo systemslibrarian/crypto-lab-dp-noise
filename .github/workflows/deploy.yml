@@ -57,6 +57,8 @@ jobs:
         run: npm run test:python
       - name: Mutation gate (clean baseline, named owning tests; geo and release criteria)
         run: npm run test:mutations
+      - name: Challenge mutation gate (win, oracle and error conditions)
+        run: npm run test:student-mutations
       - name: Build (typecheck gates the build)
         run: npm run build
       - name: Install Playwright browser

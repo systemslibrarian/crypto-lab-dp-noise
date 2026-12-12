@@ -1,0 +1,308 @@
+{
+  "schema": 1,
+  "generatedUtc": "2026-12-12T08:48:43.737Z",
+  "baselineCommit": "097982adedf5697c3925be6510695ccd3e8be5ef",
+  "baseline": {
+    "command": "npm run build",
+    "status": 0,
+    "output": "\n> crypto-lab-dp-noise@0.2.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.1 building client environment for production...\ntransforming...\n✓ 71 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/dp-noise-python-kit.zip        16.21 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/index.html                     48.95 kB │ gzip:    15.06 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-FpVegv8d.css      41.52 kB │ gzip:     8.18 kB\ndist/assets/runtime-BkUHaJAM.js     26.33 kB │ gzip:     9.42 kB │ map:  34.57 kB\ndist/assets/index-Df0bBxoi.js      225.82 kB │ gzip:    78.92 kB │ map: 653.89 kB\n\n✓ built in 158ms\n",
+    "entry": "index-Df0bBxoi.js",
+    "sha256": "b0e79967e0a6e2dd9f1f7fad44acd7406d9c72bbbe7a6f985e6aff6a4a3db36f"
+  },
+  "mutations": [
+    {
+      "id": "invert-win-check",
+      "from": "won: guess === bit,",
+      "to": "won: guess !== bit,",
+      "owner": "checker and rendered title agree for correct and incorrect answers",
+      "source": "src/challenge/dp-noise.ts",
+      "mutatedBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-dp-noise@0.2.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.1 building client environment for production...\ntransforming...\n✓ 71 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/dp-noise-python-kit.zip        16.21 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/index.html                     48.95 kB │ gzip:    15.06 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-FpVegv8d.css      41.52 kB │ gzip:     8.18 kB\ndist/assets/runtime-DUdSexr0.js     26.33 kB │ gzip:     9.42 kB │ map:  34.57 kB\ndist/assets/index-D_mdKsX2.js      225.82 kB │ gzip:    78.92 kB │ map: 653.89 kB\n\n✓ built in 145ms\n",
+        "entry": "index-D_mdKsX2.js",
+        "sha256": "17b7b726bcc605c7e147955aebbeab6f82a6bc04e8ea0f1247712d785b75e156"
+      },
+      "test": {
+        "command": "npx vitest run src/challenge/dp-noise.test.ts",
+        "status": 1,
+        "output": "\n RUN  v5.1.2 /Users/gmcas/repos/crypto-lab-dp-noise\n\n ❯ src/challenge/dp-noise.test.ts (6 tests | 3 failed) 35ms\n   ❯ DP Noise Challenge contract (6)\n     × keeps hidden bits fair and samples fresh noise through the platform 2ms\n     × the authoritative sampler reaches the derived solution rates and the fair-bit control stays at chance 30ms\n     × checker and rendered title agree for correct and incorrect answers 0ms\n\n Test Files  1 failed (1)\n      Tests  3 failed | 3 passed (6)\n   Start at  03:48:45\n   Duration  120ms (tests 79%, import 10%, transform 8%, worker 3%)\n\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/challenge/dp-noise.test.ts > DP Noise Challenge contract > keeps hidden bits fair and samples fresh noise through the platform\nAssertionError: expected false to be true // Object.is equality\n\n- Expected\n+ Received\n\n- true\n+ false\n\n ❯ src/challenge/dp-noise.test.ts:33:46\n     31|         const view = await game.oracles.challenge(null);\n     32|         expect(view).toEqual(buildChallengeView(mode, bit, -2));\n     33|         expect((await game.finish(bit)).won).toBe(true);\n       |                                              ^\n     34|       }\n     35|     }\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯\n\n FAIL  src/challenge/dp-noise.test.ts > DP Noise Challenge contract > the authoritative sampler reaches the derived solution rates and the fair-bit control stays at chance\nAssertionError: epsilon-one: expected 0.2682 to be close to 0.7310585786, received difference is 0.4628585786, but expected 0.05\n ❯ src/challenge/dp-noise.test.ts:56:44\n     54|         zeroWins += Number((await control.finish(0)).won);\n     55|       }\n     56|       expect(thresholdWins / trials, mode).toBeCloseTo(expected[mode],…\n       |                                            ^\n     57|       expect(zeroWins / trials, `${mode} constant control`).toBeCloseT…\n     58|     }\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯\n\n FAIL  src/challenge/dp-noise.test.ts > DP Noise Challenge contract > checker and rendered title agree for correct and incorrect answers\nAssertionError: expected false to be true // Object.is equality\n\n- Expected\n+ Received\n\n- true\n+ false\n\n ❯ src/challenge/dp-noise.test.ts:81:26\n     79|     const correct = createDpNoiseChallenge('epsilon-one', { randomBit:…\n     80|     const accepted = await correct.finish(1);\n     81|     expect(accepted.won).toBe(true);\n       |                          ^\n     82|     expect(accepted.title).toBe('Correct neighboring world');\n     83|\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯\n\n"
+      },
+      "restoredBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-dp-noise@0.2.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.1 building client environment for production...\ntransforming...\n✓ 71 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/dp-noise-python-kit.zip        16.21 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/index.html                     48.95 kB │ gzip:    15.06 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-FpVegv8d.css      41.52 kB │ gzip:     8.18 kB\ndist/assets/runtime-BkUHaJAM.js     26.33 kB │ gzip:     9.42 kB │ map:  34.57 kB\ndist/assets/index-Df0bBxoi.js      225.82 kB │ gzip:    78.92 kB │ map: 653.89 kB\n\n✓ built in 157ms\n",
+        "entry": "index-Df0bBxoi.js",
+        "sha256": "b0e79967e0a6e2dd9f1f7fad44acd7406d9c72bbbe7a6f985e6aff6a4a3db36f"
+      },
+      "restoredTest": {
+        "command": "npx vitest run src/challenge/dp-noise.test.ts",
+        "status": 0,
+        "output": "\n RUN  v5.1.2 /Users/gmcas/repos/crypto-lab-dp-noise\n\n\n Test Files  1 passed (1)\n      Tests  6 passed (6)\n   Start at  03:48:46\n   Duration  118ms (tests 83%, import 9%, transform 6%, worker 2%)\n\n"
+      }
+    },
+    {
+      "id": "invert-result-title-check",
+      "from": "title: guess === bit ? 'Correct neighboring world' : 'Incorrect neighboring world',",
+      "to": "title: guess !== bit ? 'Correct neighboring world' : 'Incorrect neighboring world',",
+      "owner": "checker and rendered title agree for correct and incorrect answers",
+      "source": "src/challenge/dp-noise.ts",
+      "mutatedBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-dp-noise@0.2.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.1 building client environment for production...\ntransforming...\n✓ 71 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/dp-noise-python-kit.zip        16.21 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/index.html                     48.95 kB │ gzip:    15.06 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-FpVegv8d.css      41.52 kB │ gzip:     8.18 kB\ndist/assets/runtime-CHa4H0pJ.js     26.33 kB │ gzip:     9.42 kB │ map:  34.57 kB\ndist/assets/index-1PhMaOWU.js      225.82 kB │ gzip:    78.91 kB │ map: 653.89 kB\n\n✓ built in 144ms\n",
+        "entry": "index-1PhMaOWU.js",
+        "sha256": "aa721b0230845fe7af6c619195aa43431b585e48a3848e6fc9304a1e83105c23"
+      },
+      "test": {
+        "command": "npx vitest run src/challenge/dp-noise.test.ts",
+        "status": 1,
+        "output": "\n RUN  v5.1.2 /Users/gmcas/repos/crypto-lab-dp-noise\n\n ❯ src/challenge/dp-noise.test.ts (6 tests | 1 failed) 45ms\n   ❯ DP Noise Challenge contract (6)\n     × checker and rendered title agree for correct and incorrect answers 2ms\n\n Test Files  1 failed (1)\n      Tests  1 failed | 5 passed (6)\n   Start at  03:48:47\n   Duration  122ms (tests 80%, transform 9%, import 8%, worker 2%)\n\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/challenge/dp-noise.test.ts > DP Noise Challenge contract > checker and rendered title agree for correct and incorrect answers\nAssertionError: expected 'Incorrect neighboring world' to be 'Correct neighboring world' // Object.is equality\n\nExpected: \"Correct neighboring world\"\nReceived: \"Incorrect neighboring world\"\n\n ❯ src/challenge/dp-noise.test.ts:82:28\n     80|     const accepted = await correct.finish(1);\n     81|     expect(accepted.won).toBe(true);\n     82|     expect(accepted.title).toBe('Correct neighboring world');\n       |                            ^\n     83|\n     84|     const wrong = createDpNoiseChallenge('epsilon-one', { randomBit: (…\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n"
+      },
+      "restoredBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-dp-noise@0.2.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.1 building client environment for production...\ntransforming...\n✓ 71 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/dp-noise-python-kit.zip        16.21 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/index.html                     48.95 kB │ gzip:    15.06 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-FpVegv8d.css      41.52 kB │ gzip:     8.18 kB\ndist/assets/runtime-BkUHaJAM.js     26.33 kB │ gzip:     9.42 kB │ map:  34.57 kB\ndist/assets/index-Df0bBxoi.js      225.82 kB │ gzip:    78.92 kB │ map: 653.89 kB\n\n✓ built in 142ms\n",
+        "entry": "index-Df0bBxoi.js",
+        "sha256": "b0e79967e0a6e2dd9f1f7fad44acd7406d9c72bbbe7a6f985e6aff6a4a3db36f"
+      },
+      "restoredTest": {
+        "command": "npx vitest run src/challenge/dp-noise.test.ts",
+        "status": 0,
+        "output": "\n RUN  v5.1.2 /Users/gmcas/repos/crypto-lab-dp-noise\n\n\n Test Files  1 passed (1)\n      Tests  6 passed (6)\n   Start at  03:48:48\n   Duration  126ms (tests 82%, import 9%, transform 7%, worker 2%)\n\n"
+      }
+    },
+    {
+      "id": "reject-valid-result-type",
+      "from": "if (raw === 0 || raw === 1) return raw;",
+      "to": "if (typeof raw === 'number') return raw as 0 | 1;",
+      "owner": "is one-shot, immutable, typed and fail-closed",
+      "source": "src/challenge/dp-noise.ts",
+      "mutatedBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-dp-noise@0.2.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.1 building client environment for production...\ntransforming...\n✓ 71 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/dp-noise-python-kit.zip        16.21 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/index.html                     48.95 kB │ gzip:    15.06 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-FpVegv8d.css      41.52 kB │ gzip:     8.18 kB\ndist/assets/runtime-Dg_1vHXi.js     26.33 kB │ gzip:     9.42 kB │ map:  34.57 kB\ndist/assets/index-Df-2ngM1.js      225.82 kB │ gzip:    78.91 kB │ map: 653.89 kB\n\n✓ built in 146ms\n",
+        "entry": "index-Df-2ngM1.js",
+        "sha256": "c72ca7356c923e21d1b329912680e2961ae572fc7bd7937a01a8e0ff7a5b1ac7"
+      },
+      "test": {
+        "command": "npx vitest run src/challenge/dp-noise.test.ts",
+        "status": 1,
+        "output": "\n RUN  v5.1.2 /Users/gmcas/repos/crypto-lab-dp-noise\n\n ❯ src/challenge/dp-noise.test.ts (6 tests | 1 failed) 45ms\n   ❯ DP Noise Challenge contract (6)\n     × is one-shot, immutable, typed and fail-closed 3ms\n\n Test Files  1 failed (1)\n      Tests  1 failed | 5 passed (6)\n   Start at  03:48:49\n   Duration  123ms (tests 83%, import 8%, transform 6%, worker 2%)\n\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/challenge/dp-noise.test.ts > DP Noise Challenge contract > is one-shot, immutable, typed and fail-closed\nAssertionError: expected [Function] to throw an error\n\n- Expected:\nnull\n\n+ Received:\nundefined\n\n ❯ src/challenge/dp-noise.test.ts:74:49\n     72|     for (const answer of [true, false, -1, 2, '0', null]) {\n     73|       const invalid = createDpNoiseChallenge('epsilon-five', { randomB…\n     74|       expect(() => invalid.parseResult(answer)).toThrow(/integer 0 or …\n       |                                                 ^\n     75|     }\n     76|   });\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n"
+      },
+      "restoredBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-dp-noise@0.2.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.1 building client environment for production...\ntransforming...\n✓ 71 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/dp-noise-python-kit.zip        16.21 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/index.html                     48.95 kB │ gzip:    15.06 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-FpVegv8d.css      41.52 kB │ gzip:     8.18 kB\ndist/assets/runtime-BkUHaJAM.js     26.33 kB │ gzip:     9.42 kB │ map:  34.57 kB\ndist/assets/index-Df0bBxoi.js      225.82 kB │ gzip:    78.92 kB │ map: 653.89 kB\n\n✓ built in 146ms\n",
+        "entry": "index-Df0bBxoi.js",
+        "sha256": "b0e79967e0a6e2dd9f1f7fad44acd7406d9c72bbbe7a6f985e6aff6a4a3db36f"
+      },
+      "restoredTest": {
+        "command": "npx vitest run src/challenge/dp-noise.test.ts",
+        "status": 0,
+        "output": "\n RUN  v5.1.2 /Users/gmcas/repos/crypto-lab-dp-noise\n\n\n Test Files  1 passed (1)\n      Tests  6 passed (6)\n   Start at  03:48:49\n   Duration  118ms (tests 83%, import 8%, transform 6%, worker 2%)\n\n"
+      }
+    },
+    {
+      "id": "invert-challenge-argument-guard",
+      "from": "if (argument !== null) return fail(new TypeError('Call challenge(None).'));",
+      "to": "if (argument === null) return fail(new TypeError('Call challenge(None).'));",
+      "owner": "is one-shot, immutable, typed and fail-closed",
+      "source": "src/challenge/dp-noise.ts",
+      "mutatedBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-dp-noise@0.2.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.1 building client environment for production...\ntransforming...\n✓ 71 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/dp-noise-python-kit.zip        16.21 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/index.html                     48.95 kB │ gzip:    15.06 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-FpVegv8d.css      41.52 kB │ gzip:     8.18 kB\ndist/assets/runtime-Byv8DZzS.js     26.33 kB │ gzip:     9.42 kB │ map:  34.57 kB\ndist/assets/index-D8zo4Nvv.js      225.82 kB │ gzip:    78.92 kB │ map: 653.89 kB\n\n✓ built in 154ms\n",
+        "entry": "index-D8zo4Nvv.js",
+        "sha256": "bc0f690b623e84e589a6e060feb9c12b786799847c138c59de0bcfe0bb90e379"
+      },
+      "test": {
+        "command": "npx vitest run src/challenge/dp-noise.test.ts",
+        "status": 1,
+        "output": "\n RUN  v5.1.2 /Users/gmcas/repos/crypto-lab-dp-noise\n\n ❯ src/challenge/dp-noise.test.ts (6 tests | 3 failed) 5ms\n   ❯ DP Noise Challenge contract (6)\n     × keeps hidden bits fair and samples fresh noise through the platform 1ms\n     × the authoritative sampler reaches the derived solution rates and the fair-bit control stays at chance 0ms\n     × is one-shot, immutable, typed and fail-closed 2ms\n\n Test Files  1 failed (1)\n      Tests  3 failed | 3 passed (6)\n   Start at  03:48:50\n   Duration  85ms (tests 32%, transform 32%, import 27%, worker 9%)\n\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/challenge/dp-noise.test.ts > DP Noise Challenge contract > keeps hidden bits fair and samples fresh noise through the platform\nTypeError: Call challenge(None).\n ❯ Object.challenge src/challenge/dp-noise.ts:87:44\n     85|       challenge: async (argument: unknown) => {\n     86|         checkOpen();\n     87|         if (argument === null) return fail(new TypeError('Call challen…\n       |                                            ^\n     88|         if (sampled) return fail(new Error('This game allows one chall…\n     89|         sampled = true;\n ❯ src/challenge/dp-noise.test.ts:31:41\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯\n\n FAIL  src/challenge/dp-noise.test.ts > DP Noise Challenge contract > the authoritative sampler reaches the derived solution rates and the fair-bit control stays at chance\nTypeError: Call challenge(None).\n ❯ Object.challenge src/challenge/dp-noise.ts:87:44\n     85|       challenge: async (argument: unknown) => {\n     86|         checkOpen();\n     87|         if (argument === null) return fail(new TypeError('Call challen…\n       |                                            ^\n     88|         if (sampled) return fail(new Error('This game allows one chall…\n     89|         sampled = true;\n ❯ src/challenge/dp-noise.test.ts:51:46\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯\n\n FAIL  src/challenge/dp-noise.test.ts > DP Noise Challenge contract > is one-shot, immutable, typed and fail-closed\nAssertionError: promise resolved \"{ release: 5, …(2) }\" instead of rejecting\n\n- Expected\n+ Received\n\n- Error {\n-   \"message\": \"rejected promise\",\n+ {\n+   \"candidates\": [\n+     5,\n+     6,\n+   ],\n+   \"epsilon\": {\n+     \"denominator\": 1,\n+     \"numerator\": 1,\n+   },\n+   \"release\": 5,\n  }\n\n ❯ src/challenge/dp-noise.test.ts:63:49\n     61|   it('is one-shot, immutable, typed and fail-closed', async () => {\n     62|     const malformed = createDpNoiseChallenge('epsilon-one', { randomBi…\n     63|     await expect(malformed.oracles.challenge(0)).rejects.toThrow(/chal…\n       |                                                 ^\n     64|     await expect(malformed.oracles.challenge(null)).rejects.toThrow(/c…\n     65|\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯\n\n"
+      },
+      "restoredBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-dp-noise@0.2.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.1 building client environment for production...\ntransforming...\n✓ 71 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/dp-noise-python-kit.zip        16.21 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/index.html                     48.95 kB │ gzip:    15.06 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-FpVegv8d.css      41.52 kB │ gzip:     8.18 kB\ndist/assets/runtime-BkUHaJAM.js     26.33 kB │ gzip:     9.42 kB │ map:  34.57 kB\ndist/assets/index-Df0bBxoi.js      225.82 kB │ gzip:    78.92 kB │ map: 653.89 kB\n\n✓ built in 148ms\n",
+        "entry": "index-Df0bBxoi.js",
+        "sha256": "b0e79967e0a6e2dd9f1f7fad44acd7406d9c72bbbe7a6f985e6aff6a4a3db36f"
+      },
+      "restoredTest": {
+        "command": "npx vitest run src/challenge/dp-noise.test.ts",
+        "status": 0,
+        "output": "\n RUN  v5.1.2 /Users/gmcas/repos/crypto-lab-dp-noise\n\n\n Test Files  1 passed (1)\n      Tests  6 passed (6)\n   Start at  03:48:51\n   Duration  116ms (tests 83%, import 9%, transform 6%, worker 3%)\n\n"
+      }
+    },
+    {
+      "id": "invert-one-query-budget",
+      "from": "if (sampled) return fail(new Error('This game allows one challenge(None) call.'));",
+      "to": "if (!sampled) return fail(new Error('This game allows one challenge(None) call.'));",
+      "owner": "is one-shot, immutable, typed and fail-closed",
+      "source": "src/challenge/dp-noise.ts",
+      "mutatedBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-dp-noise@0.2.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.1 building client environment for production...\ntransforming...\n✓ 71 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/dp-noise-python-kit.zip        16.21 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/index.html                     48.95 kB │ gzip:    15.06 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-FpVegv8d.css      41.52 kB │ gzip:     8.18 kB\ndist/assets/runtime-bRFnB5Ua.js     26.33 kB │ gzip:     9.42 kB │ map:  34.57 kB\ndist/assets/index-Dd7xRRfb.js      225.82 kB │ gzip:    78.92 kB │ map: 653.89 kB\n\n✓ built in 199ms\n",
+        "entry": "index-Dd7xRRfb.js",
+        "sha256": "e30f5d05a04f39f336b7ed7a8eb7145c206fec4bd8c1fe764fd6d095977867cb"
+      },
+      "test": {
+        "command": "npx vitest run src/challenge/dp-noise.test.ts",
+        "status": 1,
+        "output": "\n RUN  v5.1.2 /Users/gmcas/repos/crypto-lab-dp-noise\n\n ❯ src/challenge/dp-noise.test.ts (6 tests | 3 failed) 4ms\n   ❯ DP Noise Challenge contract (6)\n     × keeps hidden bits fair and samples fresh noise through the platform 1ms\n     × the authoritative sampler reaches the derived solution rates and the fair-bit control stays at chance 0ms\n     × is one-shot, immutable, typed and fail-closed 1ms\n\n Test Files  1 failed (1)\n      Tests  3 failed | 3 passed (6)\n   Start at  03:48:52\n   Duration  82ms (transform 36%, import 29%, tests 26%, worker 9%)\n\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/challenge/dp-noise.test.ts > DP Noise Challenge contract > keeps hidden bits fair and samples fresh noise through the platform\nError: This game allows one challenge(None) call.\n ❯ Object.challenge src/challenge/dp-noise.ts:88:35\n     86|         checkOpen();\n     87|         if (argument !== null) return fail(new TypeError('Call challen…\n     88|         if (!sampled) return fail(new Error('This game allows one chal…\n       |                                   ^\n     89|         sampled = true;\n     90|         transcript.push({\n ❯ src/challenge/dp-noise.test.ts:31:41\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯\n\n FAIL  src/challenge/dp-noise.test.ts > DP Noise Challenge contract > the authoritative sampler reaches the derived solution rates and the fair-bit control stays at chance\nError: This game allows one challenge(None) call.\n ❯ Object.challenge src/challenge/dp-noise.ts:88:35\n     86|         checkOpen();\n     87|         if (argument !== null) return fail(new TypeError('Call challen…\n     88|         if (!sampled) return fail(new Error('This game allows one chal…\n       |                                   ^\n     89|         sampled = true;\n     90|         transcript.push({\n ❯ src/challenge/dp-noise.test.ts:51:46\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯\n\n FAIL  src/challenge/dp-noise.test.ts > DP Noise Challenge contract > is one-shot, immutable, typed and fail-closed\nError: This game allows one challenge(None) call.\n ❯ Object.challenge src/challenge/dp-noise.ts:88:35\n     86|         checkOpen();\n     87|         if (argument !== null) return fail(new TypeError('Call challen…\n     88|         if (!sampled) return fail(new Error('This game allows one chal…\n       |                                   ^\n     89|         sampled = true;\n     90|         transcript.push({\n ❯ src/challenge/dp-noise.test.ts:67:42\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯\n\n"
+      },
+      "restoredBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-dp-noise@0.2.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.1 building client environment for production...\ntransforming...\n✓ 71 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/dp-noise-python-kit.zip        16.21 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/index.html                     48.95 kB │ gzip:    15.06 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-FpVegv8d.css      41.52 kB │ gzip:     8.18 kB\ndist/assets/runtime-BkUHaJAM.js     26.33 kB │ gzip:     9.42 kB │ map:  34.57 kB\ndist/assets/index-Df0bBxoi.js      225.82 kB │ gzip:    78.92 kB │ map: 653.89 kB\n\n✓ built in 142ms\n",
+        "entry": "index-Df0bBxoi.js",
+        "sha256": "b0e79967e0a6e2dd9f1f7fad44acd7406d9c72bbbe7a6f985e6aff6a4a3db36f"
+      },
+      "restoredTest": {
+        "command": "npx vitest run src/challenge/dp-noise.test.ts",
+        "status": 0,
+        "output": "\n RUN  v5.1.2 /Users/gmcas/repos/crypto-lab-dp-noise\n\n\n Test Files  1 passed (1)\n      Tests  6 passed (6)\n   Start at  03:48:53\n   Duration  117ms (tests 83%, import 9%, transform 6%, worker 2%)\n\n"
+      }
+    },
+    {
+      "id": "reverse-neighboring-count-map",
+      "from": "release: 5 + bit + noise,",
+      "to": "release: 5 - bit + noise,",
+      "owner": "independently reproduces every shared browser/Python fixture",
+      "source": "src/challenge/dp-noise.ts",
+      "mutatedBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-dp-noise@0.2.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.1 building client environment for production...\ntransforming...\n✓ 71 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/dp-noise-python-kit.zip        16.21 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/index.html                     48.95 kB │ gzip:    15.06 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-FpVegv8d.css      41.52 kB │ gzip:     8.18 kB\ndist/assets/runtime-C7MlYTeI.js     26.33 kB │ gzip:     9.42 kB │ map:  34.57 kB\ndist/assets/index-KrlZ2VLi.js      225.82 kB │ gzip:    78.92 kB │ map: 653.89 kB\n\n✓ built in 141ms\n",
+        "entry": "index-KrlZ2VLi.js",
+        "sha256": "4af4cf4fbbbb1d9bd81a07afc9ce1b3ef8c94665080d02a509528fbe4fe2e7fb"
+      },
+      "test": {
+        "command": "npx vitest run src/challenge/dp-noise.test.ts",
+        "status": 1,
+        "output": "\n RUN  v5.1.2 /Users/gmcas/repos/crypto-lab-dp-noise\n\n ❯ src/challenge/dp-noise.test.ts (6 tests | 3 failed) 30ms\n   ❯ DP Noise Challenge contract (6)\n     × independently reproduces every shared browser/Python fixture 9ms\n     × the authoritative sampler reaches the derived solution rates and the fair-bit control stays at chance 19ms\n     × is one-shot, immutable, typed and fail-closed 1ms\n\n Test Files  1 failed (1)\n      Tests  3 failed | 3 passed (6)\n   Start at  03:48:54\n   Duration  110ms (tests 74%, import 13%, transform 10%, worker 3%)\n\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/challenge/dp-noise.test.ts > DP Noise Challenge contract > independently reproduces every shared browser/Python fixture\nAssertionError: strong-privacy-world-one-positive-noise: expected { release: 8, …(2) } to deeply equal { release: 10, …(2) }\n\n- Expected\n+ Received\n\n@@ -5,7 +5,7 @@\n    ],\n    \"epsilon\": {\n      \"denominator\": 10,\n      \"numerator\": 1,\n    },\n-   \"release\": 10,\n+   \"release\": 8,\n  }\n\n ❯ src/challenge/dp-noise.test.ts:17:10\n     15|     for (const fixture of fixtures) {\n     16|       expect(buildChallengeView(fixture.mode as DpNoiseMode, fixture.b…\n     17|         .toEqual(fixture.view);\n       |          ^\n     18|     }\n     19|   });\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯\n\n FAIL  src/challenge/dp-noise.test.ts > DP Noise Challenge contract > the authoritative sampler reaches the derived solution rates and the fair-bit control stays at chance\nAssertionError: epsilon-tenth: expected 0.4702 to be close to 0.5249791875, received difference is 0.05477918750000005, but expected 0.05\n ❯ src/challenge/dp-noise.test.ts:56:44\n     54|         zeroWins += Number((await control.finish(0)).won);\n     55|       }\n     56|       expect(thresholdWins / trials, mode).toBeCloseTo(expected[mode],…\n       |                                            ^\n     57|       expect(zeroWins / trials, `${mode} constant control`).toBeCloseT…\n     58|     }\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯\n\n FAIL  src/challenge/dp-noise.test.ts > DP Noise Challenge contract > is one-shot, immutable, typed and fail-closed\nAssertionError: expected 4 to be 6 // Object.is equality\n\n- Expected\n+ Received\n\n- 6\n+ 4\n\n ❯ src/challenge/dp-noise.test.ts:69:27\n     67|     const first = await repeated.oracles.challenge(null) as { release:…\n     68|     first.candidates[0] = 99;\n     69|     expect(first.release).toBe(6);\n       |                           ^\n     70|     await expect(repeated.oracles.challenge(null)).rejects.toThrow(/on…\n     71|\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯\n\n"
+      },
+      "restoredBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-dp-noise@0.2.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.1 building client environment for production...\ntransforming...\n✓ 71 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/dp-noise-python-kit.zip        16.21 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/index.html                     48.95 kB │ gzip:    15.06 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-FpVegv8d.css      41.52 kB │ gzip:     8.18 kB\ndist/assets/runtime-BkUHaJAM.js     26.33 kB │ gzip:     9.42 kB │ map:  34.57 kB\ndist/assets/index-Df0bBxoi.js      225.82 kB │ gzip:    78.92 kB │ map: 653.89 kB\n\n✓ built in 141ms\n",
+        "entry": "index-Df0bBxoi.js",
+        "sha256": "b0e79967e0a6e2dd9f1f7fad44acd7406d9c72bbbe7a6f985e6aff6a4a3db36f"
+      },
+      "restoredTest": {
+        "command": "npx vitest run src/challenge/dp-noise.test.ts",
+        "status": 0,
+        "output": "\n RUN  v5.1.2 /Users/gmcas/repos/crypto-lab-dp-noise\n\n\n Test Files  1 passed (1)\n      Tests  6 passed (6)\n   Start at  03:48:55\n   Duration  115ms (tests 83%, import 9%, transform 6%, worker 2%)\n\n"
+      }
+    },
+    {
+      "id": "freeze-hidden-bit-at-zero",
+      "from": "randomBit: () => Number(uniformBelow(rng, 2n)) as 0 | 1,",
+      "to": "randomBit: () => Number(uniformBelow(rng, 1n)) as 0 | 1,",
+      "owner": "the authoritative sampler reaches the derived solution rates and the fair-bit control stays at chance",
+      "source": "src/challenge/dp-noise.ts",
+      "mutatedBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-dp-noise@0.2.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.1 building client environment for production...\ntransforming...\n✓ 71 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/dp-noise-python-kit.zip        16.21 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/index.html                     48.95 kB │ gzip:    15.06 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-FpVegv8d.css      41.52 kB │ gzip:     8.18 kB\ndist/assets/runtime-CG_Yrcc4.js     26.33 kB │ gzip:     9.42 kB │ map:  34.57 kB\ndist/assets/index-BIw9Zm6V.js      225.82 kB │ gzip:    78.91 kB │ map: 653.89 kB\n\n✓ built in 143ms\n",
+        "entry": "index-BIw9Zm6V.js",
+        "sha256": "1a21c006e9fd7fca288afd5ab2f36a71d3217424d17f2c3b2f63fe0bb6efbab6"
+      },
+      "test": {
+        "command": "npx vitest run src/challenge/dp-noise.test.ts",
+        "status": 1,
+        "output": "\n RUN  v5.1.2 /Users/gmcas/repos/crypto-lab-dp-noise\n\n ❯ src/challenge/dp-noise.test.ts (6 tests | 1 failed) 22ms\n   ❯ DP Noise Challenge contract (6)\n     × the authoritative sampler reaches the derived solution rates and the fair-bit control stays at chance 19ms\n\n Test Files  1 failed (1)\n      Tests  1 failed | 5 passed (6)\n   Start at  03:48:55\n   Duration  100ms (tests 67%, transform 16%, import 13%, worker 4%)\n\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/challenge/dp-noise.test.ts > DP Noise Challenge contract > the authoritative sampler reaches the derived solution rates and the fair-bit control stays at chance\nAssertionError: epsilon-tenth constant control: expected 1 to be close to 0.5, received difference is 0.5, but expected 0.05\n ❯ src/challenge/dp-noise.test.ts:57:61\n     55|       }\n     56|       expect(thresholdWins / trials, mode).toBeCloseTo(expected[mode],…\n     57|       expect(zeroWins / trials, `${mode} constant control`).toBeCloseT…\n       |                                                             ^\n     58|     }\n     59|   });\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n"
+      },
+      "restoredBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-dp-noise@0.2.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.1 building client environment for production...\ntransforming...\n✓ 71 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/dp-noise-python-kit.zip        16.21 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/index.html                     48.95 kB │ gzip:    15.06 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-FpVegv8d.css      41.52 kB │ gzip:     8.18 kB\ndist/assets/runtime-BkUHaJAM.js     26.33 kB │ gzip:     9.42 kB │ map:  34.57 kB\ndist/assets/index-Df0bBxoi.js      225.82 kB │ gzip:    78.92 kB │ map: 653.89 kB\n\n✓ built in 140ms\n",
+        "entry": "index-Df0bBxoi.js",
+        "sha256": "b0e79967e0a6e2dd9f1f7fad44acd7406d9c72bbbe7a6f985e6aff6a4a3db36f"
+      },
+      "restoredTest": {
+        "command": "npx vitest run src/challenge/dp-noise.test.ts",
+        "status": 0,
+        "output": "\n RUN  v5.1.2 /Users/gmcas/repos/crypto-lab-dp-noise\n\n\n Test Files  1 passed (1)\n      Tests  6 passed (6)\n   Start at  03:48:56\n   Duration  116ms (tests 83%, import 9%, transform 6%, worker 2%)\n\n"
+      }
+    },
+    {
+      "id": "remove-discrete-laplace-noise",
+      "from": "sampleNoise: (epsilon) => sampleDiscreteLaplace(rng, epsilon),",
+      "to": "sampleNoise: (epsilon) => sampleDiscreteLaplace(rng, epsilon) * 0,",
+      "owner": "the authoritative sampler reaches the derived solution rates and the fair-bit control stays at chance",
+      "source": "src/challenge/dp-noise.ts",
+      "mutatedBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-dp-noise@0.2.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.1 building client environment for production...\ntransforming...\n✓ 71 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/dp-noise-python-kit.zip        16.21 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/index.html                     48.95 kB │ gzip:    15.06 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-FpVegv8d.css      41.52 kB │ gzip:     8.18 kB\ndist/assets/runtime-4cl1DE5a.js     26.33 kB │ gzip:     9.42 kB │ map:  34.57 kB\ndist/assets/index-DrD1m7iw.js      225.82 kB │ gzip:    78.92 kB │ map: 653.90 kB\n\n✓ built in 143ms\n",
+        "entry": "index-DrD1m7iw.js",
+        "sha256": "8dc98034b97a710d64052592f36cd1bcd5a5a26a496b900ad7d9c17a6f017ddf"
+      },
+      "test": {
+        "command": "npx vitest run src/challenge/dp-noise.test.ts",
+        "status": 1,
+        "output": "\n RUN  v5.1.2 /Users/gmcas/repos/crypto-lab-dp-noise\n\n ❯ src/challenge/dp-noise.test.ts (6 tests | 1 failed) 22ms\n   ❯ DP Noise Challenge contract (6)\n     × the authoritative sampler reaches the derived solution rates and the fair-bit control stays at chance 20ms\n\n Test Files  1 failed (1)\n      Tests  1 failed | 5 passed (6)\n   Start at  03:48:57\n   Duration  111ms (tests 49%, transform 38%, import 10%, worker 3%)\n\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/challenge/dp-noise.test.ts > DP Noise Challenge contract > the authoritative sampler reaches the derived solution rates and the fair-bit control stays at chance\nAssertionError: epsilon-tenth: expected 1 to be close to 0.5249791875, received difference is 0.47502081249999994, but expected 0.05\n ❯ src/challenge/dp-noise.test.ts:56:44\n     54|         zeroWins += Number((await control.finish(0)).won);\n     55|       }\n     56|       expect(thresholdWins / trials, mode).toBeCloseTo(expected[mode],…\n       |                                            ^\n     57|       expect(zeroWins / trials, `${mode} constant control`).toBeCloseT…\n     58|     }\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n"
+      },
+      "restoredBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-dp-noise@0.2.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.1 building client environment for production...\ntransforming...\n✓ 71 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/dp-noise-python-kit.zip        16.21 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/index.html                     48.95 kB │ gzip:    15.06 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-FpVegv8d.css      41.52 kB │ gzip:     8.18 kB\ndist/assets/runtime-BkUHaJAM.js     26.33 kB │ gzip:     9.42 kB │ map:  34.57 kB\ndist/assets/index-Df0bBxoi.js      225.82 kB │ gzip:    78.92 kB │ map: 653.89 kB\n\n✓ built in 141ms\n",
+        "entry": "index-Df0bBxoi.js",
+        "sha256": "b0e79967e0a6e2dd9f1f7fad44acd7406d9c72bbbe7a6f985e6aff6a4a3db36f"
+      },
+      "restoredTest": {
+        "command": "npx vitest run src/challenge/dp-noise.test.ts",
+        "status": 0,
+        "output": "\n RUN  v5.1.2 /Users/gmcas/repos/crypto-lab-dp-noise\n\n\n Test Files  1 passed (1)\n      Tests  6 passed (6)\n   Start at  03:48:58\n   Duration  118ms (tests 83%, import 8%, transform 6%, worker 2%)\n\n"
+      }
+    },
+    {
+      "id": "invert-derived-success-exponent",
+      "from": "return Math.exp(value) / (1 + Math.exp(value));",
+      "to": "return Math.exp(-value) / (1 + Math.exp(-value));",
+      "owner": "pins the independently derived ideal success rates",
+      "source": "src/challenge/dp-noise.ts",
+      "mutatedBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-dp-noise@0.2.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.1 building client environment for production...\ntransforming...\n✓ 71 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/dp-noise-python-kit.zip        16.21 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/index.html                     48.95 kB │ gzip:    15.06 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-FpVegv8d.css      41.52 kB │ gzip:     8.18 kB\ndist/assets/runtime-BLTRCYmB.js     26.33 kB │ gzip:     9.42 kB │ map:  34.57 kB\ndist/assets/index-Bh4yc4nq.js      225.82 kB │ gzip:    78.92 kB │ map: 653.90 kB\n\n✓ built in 146ms\n",
+        "entry": "index-Bh4yc4nq.js",
+        "sha256": "84b1436dba17002563935a619f7e60b09dc0ec22c573252385871569e6377d27"
+      },
+      "test": {
+        "command": "npx vitest run src/challenge/dp-noise.test.ts",
+        "status": 1,
+        "output": "\n RUN  v5.1.2 /Users/gmcas/repos/crypto-lab-dp-noise\n\n ❯ src/challenge/dp-noise.test.ts (6 tests | 1 failed) 45ms\n   ❯ DP Noise Challenge contract (6)\n     × pins the independently derived ideal success rates 1ms\n\n Test Files  1 failed (1)\n      Tests  1 failed | 5 passed (6)\n   Start at  03:48:59\n   Duration  132ms (tests 69%, transform 22%, import 7%, worker 2%)\n\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/challenge/dp-noise.test.ts > DP Noise Challenge contract > pins the independently derived ideal success rates\nAssertionError: expected 0.47502081252106 to be close to 0.5249791875, received difference is 0.04995837497894007, but expected 5e-11\n ❯ src/challenge/dp-noise.test.ts:22:49\n     20|\n     21|   it('pins the independently derived ideal success rates', () => {\n     22|     expect(theoreticalSuccess('epsilon-tenth')).toBeCloseTo(0.52497918…\n       |                                                 ^\n     23|     expect(theoreticalSuccess('epsilon-one')).toBeCloseTo(0.7310585786…\n     24|     expect(theoreticalSuccess('epsilon-five')).toBeCloseTo(0.993307149…\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n"
+      },
+      "restoredBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-dp-noise@0.2.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.1 building client environment for production...\ntransforming...\n✓ 71 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/dp-noise-python-kit.zip        16.21 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/index.html                     48.95 kB │ gzip:    15.06 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-FpVegv8d.css      41.52 kB │ gzip:     8.18 kB\ndist/assets/runtime-BkUHaJAM.js     26.33 kB │ gzip:     9.42 kB │ map:  34.57 kB\ndist/assets/index-Df0bBxoi.js      225.82 kB │ gzip:    78.92 kB │ map: 653.89 kB\n\n✓ built in 152ms\n",
+        "entry": "index-Df0bBxoi.js",
+        "sha256": "b0e79967e0a6e2dd9f1f7fad44acd7406d9c72bbbe7a6f985e6aff6a4a3db36f"
+      },
+      "restoredTest": {
+        "command": "npx vitest run src/challenge/dp-noise.test.ts",
+        "status": 0,
+        "output": "\n RUN  v5.1.2 /Users/gmcas/repos/crypto-lab-dp-noise\n\n\n Test Files  1 passed (1)\n      Tests  6 passed (6)\n   Start at  03:49:00\n   Duration  148ms (tests 88%, import 6%, transform 5%, worker 2%)\n\n"
+      }
+    }
+  ],
+  "final": {
+    "restored": true,
+    "build": {
+      "command": "npm run build",
+      "status": 0,
+      "output": "\n> crypto-lab-dp-noise@0.2.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.1 building client environment for production...\ntransforming...\n✓ 71 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/dp-noise-python-kit.zip        16.21 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/index.html                     48.95 kB │ gzip:    15.06 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-FpVegv8d.css      41.52 kB │ gzip:     8.18 kB\ndist/assets/runtime-BkUHaJAM.js     26.33 kB │ gzip:     9.42 kB │ map:  34.57 kB\ndist/assets/index-Df0bBxoi.js      225.82 kB │ gzip:    78.92 kB │ map: 653.89 kB\n\n✓ built in 147ms\n",
+      "entry": "index-Df0bBxoi.js",
+      "sha256": "b0e79967e0a6e2dd9f1f7fad44acd7406d9c72bbbe7a6f985e6aff6a4a3db36f"
+    },
+    "test": {
+      "command": "npx vitest run src/challenge/dp-noise.test.ts",
+      "status": 0,
+      "output": "\n RUN  v5.1.2 /Users/gmcas/repos/crypto-lab-dp-noise\n\n\n Test Files  1 passed (1)\n      Tests  6 passed (6)\n   Start at  03:49:01\n   Duration  122ms (tests 82%, import 9%, transform 6%, worker 3%)\n\n"
+    }
+  }
+}
