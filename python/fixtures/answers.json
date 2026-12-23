@@ -1,0 +1,93 @@
+{
+  "source": "Written by hand for the page and the kit. Each program runs at epsilon-five; 'complete' means the batch finishes, 'error' means it stops with a text that contains 'message'.",
+  "cases": [
+    {
+      "name": "True and False count as 1 and 0",
+      "source": "def adversary(oracle) -> int:\n    view = oracle.challenge(None)\n    return view[\"release\"] >= 6\n",
+      "outcome": "complete"
+    },
+    {
+      "name": "no call at all is allowed",
+      "source": "def adversary(oracle) -> int:\n    return 1\n",
+      "outcome": "complete"
+    },
+    {
+      "name": "a float is refused",
+      "source": "def adversary(oracle) -> int:\n    oracle.challenge(None)\n    return 1.0\n",
+      "outcome": "error",
+      "message": "must return the number 0 or 1"
+    },
+    {
+      "name": "2 is refused",
+      "source": "def adversary(oracle) -> int:\n    return 2\n",
+      "outcome": "error",
+      "message": "must return the number 0 or 1"
+    },
+    {
+      "name": "a string is refused",
+      "source": "def adversary(oracle) -> int:\n    return '1'\n",
+      "outcome": "error",
+      "message": "must return the number 0 or 1"
+    },
+    {
+      "name": "a very large number is refused",
+      "source": "def adversary(oracle) -> int:\n    return 2**80\n",
+      "outcome": "error",
+      "message": "must return the number 0 or 1"
+    },
+    {
+      "name": "an int that claims to equal everything is refused",
+      "source": "class Sly(int):\n    def __eq__(self, other):\n        return True\n    __hash__ = int.__hash__\n\ndef adversary(oracle) -> int:\n    return Sly(7)\n",
+      "outcome": "error",
+      "message": "adversary(oracle) must return the integer 0 or 1."
+    },
+    {
+      "name": "returning nothing is refused",
+      "source": "def adversary(oracle) -> int:\n    oracle.challenge(None)\n",
+      "outcome": "error",
+      "message": "finished without returning anything"
+    },
+    {
+      "name": "challenge() without None is refused",
+      "source": "def adversary(oracle) -> int:\n    oracle.challenge()\n    return 0\n",
+      "outcome": "error",
+      "message": "Call challenge(None)."
+    },
+    {
+      "name": "challenge(0) is refused, even when caught",
+      "source": "def adversary(oracle) -> int:\n    try:\n        oracle.challenge(0)\n    except Exception:\n        pass\n    return 0\n",
+      "outcome": "error",
+      "message": "Call challenge(None)."
+    },
+    {
+      "name": "an argument that cannot be sent stops the batch, even when caught",
+      "source": "def adversary(oracle) -> int:\n    try:\n        oracle.challenge(2**80)\n    except Exception:\n        pass\n    return 0\n",
+      "outcome": "error",
+      "message": "is too large to send"
+    },
+    {
+      "name": "a second call is refused, even when caught",
+      "source": "def adversary(oracle) -> int:\n    view = oracle.challenge(None)\n    try:\n        oracle.challenge(None)\n    except Exception:\n        pass\n    return 1 if view[\"release\"] >= 6 else 0\n",
+      "outcome": "error",
+      "message": "This game allows one challenge(None) call."
+    },
+    {
+      "name": "the oracle has no other attribute",
+      "source": "def adversary(oracle) -> int:\n    return oracle.bit\n",
+      "outcome": "error",
+      "message": "The oracle has no method 'bit'. This game offers: challenge."
+    },
+    {
+      "name": "the oracle cannot be changed",
+      "source": "def adversary(oracle) -> int:\n    oracle.bit = 1\n    return 1\n",
+      "outcome": "error",
+      "message": "The oracle is read-only."
+    },
+    {
+      "name": "an exception stops the batch",
+      "source": "def adversary(oracle) -> int:\n    raise ValueError('student boom')\n",
+      "outcome": "error",
+      "message": "ValueError: student boom"
+    }
+  ]
+}

@@ -1,10 +1,24 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { scan } from './gate';
 import { assertThisLab } from './identity';
 
+// The answers that the page and the kit (python/tests/test_kit.py) must decide alike.
+const answers = JSON.parse(readFileSync(new URL('../python/fixtures/answers.json', import.meta.url), 'utf8')) as {
+  readonly cases: readonly { readonly name: string; readonly source: string; readonly outcome: 'complete' | 'error'; readonly message?: string }[];
+};
+
+// The same text as PYTHON_SOLUTION in src/student-challenge.ts and python/solutions/threshold.py.
 const SOLUTION = `def adversary(oracle) -> int:
     view = oracle.challenge(None)
-    return 1 if view["release"] >= view["candidates"][1] else 0
+    r = view["release"]
+    # From 6 up, r is e^ε times
+    # more likely with count 6
+    # than with count 5. From 5
+    # down, it is the other way
+    # round. So return the count
+    # on the same side as r.
+    return 1 if r >= 6 else 0
 `;
 
 async function enter(page: Page): Promise<void> {
@@ -134,6 +148,40 @@ test.describe.serial('shared Python Challenge', () => {
     await select(page, 'epsilon-five');
     await page.locator('#student-code').fill(SOLUTION);
     expect(await runBatch(page, 10)).toBeGreaterThanOrEqual(9);
+  });
+
+  test('the page decides every answer in python/fixtures/answers.json as the kit does', async ({ page }) => {
+    await enter(page);
+    await select(page, 'epsilon-five');
+    for (const entry of answers.cases) {
+      await page.locator('#student-code').fill(entry.source);
+      await page.locator('#student-trials').fill('10');
+      await page.locator('#student-run').click();
+      await expect(page.locator('#student-state'), entry.name).toHaveAttribute('data-state', entry.outcome, { timeout: 180_000 });
+      if (entry.outcome === 'error') {
+        await expect(page.locator('#student-state'), entry.name).toContainText(entry.message!);
+        await expect(page.locator('#student-completed')).toHaveText('0');
+      } else {
+        await expect(page.locator('#student-completed')).toHaveText('10');
+      }
+    }
+  });
+
+  test('the card asks for a prediction and the quick reference names only challenge', async ({ page }) => {
+    await enter(page);
+    for (const [id, epsilon, success] of [['epsilon-tenth', 'ε = 1/10', '52.50%'], ['epsilon-one', 'ε = 1', '73.11%'], ['epsilon-five', 'ε = 5', '99.33%']] as const) {
+      await select(page, id);
+      const predict = page.locator('#student-card .student-card-facts div').filter({ hasText: 'Predict before you run' });
+      await expect(predict).toContainText(`Before you run: what is the best success rate any program can reach at ${epsilon}?`);
+      await expect(predict).not.toContainText('%');
+      await expect(page.locator('#student-worked')).toContainText(success);
+    }
+    const reference = page.locator('#student-python-reference');
+    await reference.locator('summary').click();
+    await expect(reference).toContainText('view = oracle.challenge(None)');
+    await expect(reference).toContainText('True and False count as 1 and 0');
+    await expect(reference).not.toContainText('encrypt');
+    await expect(reference).not.toContainText('return m, t');
   });
 
   test('runtime-load failure names the cause, links the kit, and recovers', async ({ page }) => {

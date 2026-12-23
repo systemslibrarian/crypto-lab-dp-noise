@@ -66,8 +66,8 @@ export const READING_DATA = {
       { paper: 'analyticGaussian', why: 'Theorem 8 and Algorithm 1 give the analytical Gaussian calibration used for the displayed continuous reference mechanism.' },
     ],
     challenge: [
-      { paper: 'foundations', why: 'Use the one-release likelihood ratio to derive the optimal threshold rule and its exact fair-prior success probability.' },
-      { paper: 'discreteGaussian', why: 'The exact Bernoulli primitives explain why this Challenge samples a lattice distribution instead of transforming a floating-point uniform.' },
+      { paper: 'foundations', why: 'Read the definition of differential privacy for neighboring databases and the likelihood ratio between them. Use them to find the best guessing rule and its success rate.' },
+      { paper: 'discreteGaussian', why: 'Exact sampling with whole numbers only: the reason this Challenge draws its noise with integer coin flips and never from a floating-point random number.' },
     ],
     scope: [
       { paper: 'floatingPoint', why: 'The attack is the reason the page labels its textbook floating-point option as an illustration rather than an exact implementation claim.' },

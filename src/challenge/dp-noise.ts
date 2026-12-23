@@ -47,6 +47,10 @@ export function platformFromRng(rng: Rng): DpNoisePlatform {
   };
 }
 
+function epsilonText(epsilon: DpNoiseView['epsilon']): string {
+  return epsilon.denominator === 1 ? String(epsilon.numerator) : `${epsilon.numerator}/${epsilon.denominator}`;
+}
+
 function readGuess(raw: unknown): 0 | 1 {
   if (raw === 0 || raw === 1) return raw;
   throw new TypeError('adversary(oracle) must return the integer 0 or 1.');
@@ -89,8 +93,8 @@ export function createDpNoiseChallenge(
         sampled = true;
         transcript.push({
           method: 'challenge',
-          input: 'one fresh neighboring-count experiment',
-          output: 'one released integer, both candidate counts and public epsilon',
+          input: 'None',
+          output: `release ${view.release}, candidates [5, 6], ε = ${epsilonText(view.epsilon)}`,
         });
         return structuredClone(view) as unknown as WireValue;
       },

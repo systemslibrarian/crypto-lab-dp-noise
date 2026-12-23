@@ -63,6 +63,54 @@ const mutations = [
     to: 'return Math.exp(-value) / (1 + Math.exp(-value));',
     owner: 'pins the independently derived ideal success rates',
   },
+  {
+    id: 'ignore-sticky-failure',
+    from: 'if (failure) throw failure;',
+    to: 'if (failure && closed) throw failure;',
+    owner: 'a caught oracle error, a finished game and a disposed game refuse every later call',
+  },
+  {
+    id: 'finish-leaves-game-open',
+    from: 'const guess = readGuess(answer);\n      closed = true;',
+    to: 'const guess = readGuess(answer);',
+    owner: 'a caught oracle error, a finished game and a disposed game refuse every later call',
+  },
+  {
+    id: 'dispose-leaves-game-open',
+    from: 'dispose: () => {\n      closed = true;\n    },',
+    to: 'dispose: () => {},',
+    owner: 'a caught oracle error, a finished game and a disposed game refuse every later call',
+  },
+  {
+    id: 'challenge-never-marked-used',
+    from: '        sampled = true;\n',
+    to: '',
+    owner: 'is one-shot, immutable, typed and fail-closed',
+  },
+  {
+    id: 'fixed-default-randomness',
+    from: 'return platformFromRng(cryptoRng());',
+    to: 'return platformFromRng(cryptoRng() && { nextUint32: () => 7 });',
+    owner: 'a real game draws a new hidden bit and new noise with the crypto generator every time',
+  },
+  {
+    id: 'accept-any-number',
+    from: 'if (raw === 0 || raw === 1) return raw;',
+    to: "if (typeof raw === 'number' && raw >= 0 && raw <= 1) return Math.round(raw) as 0 | 1;",
+    owner: 'parses exactly the numbers 0 and 1 and refuses unknown settings and invalid views',
+  },
+  {
+    id: 'record-without-release',
+    from: 'record: { setting: mode, release: view.release },',
+    to: 'record: { setting: mode, release: 0 },',
+    owner: 'the post-game transcript and record show the release, never the noise, and the bit only after the answer',
+  },
+  {
+    id: 'transcript-shows-true-count',
+    from: 'output: `release ${view.release}, candidates',
+    to: 'output: `release ${view.release - noise}, candidates',
+    owner: 'the post-game transcript and record show the release, never the noise, and the bit only after the answer',
+  },
 ];
 
 function run(command, args) {

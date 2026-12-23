@@ -9,8 +9,11 @@ A fair hidden bit selects neighboring true count 5 (`b = 0`) or 6 (`b = 1`).
 The challenger adds one fresh sample from the lab's exact discrete-Laplace
 sampler at the selected rational epsilon and returns one public view. The
 student implements `def adversary(oracle) -> int:` and wins exactly when the
-returned integer is the hidden bit. Booleans, strings, other integers, and all
-other schemas fail closed.
+returned integer is the hidden bit. As in every Distinguish game of the shared
+runner, Python `True` and `False` arrive as 1 and 0; strings, floats, other
+integers, `None`, and all other values fail closed. The list of answers in
+`python/fixtures/answers.json` is decided alike by the page
+(`e2e/student-challenge.spec.ts`) and the kit (`python/tests/test_kit.py`).
 
 `oracle.challenge(None)` may be called once. It returns:
 
@@ -23,7 +26,8 @@ other schemas fail closed.
 ```
 
 Any non-`None` argument, repeated query, query after completion, malformed
-result, student exception, or timeout fails the batch. The true count, hidden
+result, student exception, or a game longer than 4 seconds fails the batch,
+also when the program catches the error. The true count, hidden
 bit, sampled noise, sampler state, and random state never cross the oracle
 bridge. The public view is detached from challenger state.
 
@@ -66,6 +70,15 @@ to that conditional implementation.
   discrete mechanisms.
 - CL21845, doi:10.1145/2382196.2382264: why a floating-point inverse-CDF
   implementation is not substituted for the lab's authoritative sampler.
+
+## Python kit
+
+`python/run_game.py` runs the student program in a separate Python process
+whose oracle has only `challenge`; the game, its hidden bit and its noise stay
+in the `run_game.py` process, as the page keeps them outside the Python worker.
+The kit uses the page's helper file, starter and worked solution unchanged
+(`src/python-kit.test.ts`), the same refusal texts, and the same 4-second limit
+per game.
 
 Browser and Python fixture adapters independently reproduce the six pinned
 public views. Tests cover the threshold attack, constant baseline, exact ideal
