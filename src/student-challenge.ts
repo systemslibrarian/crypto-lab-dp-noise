@@ -40,8 +40,8 @@ const QUICK_REFERENCE_RETURN =
   'Return <code>1</code> when you think the true count is 6 and <code>0</code> when you think it is 5. <code>True</code> and <code>False</code> count as 1 and 0.';
 
 const NOISE: Readonly<Record<DpNoiseMode, string>> = {
-  'epsilon-tenth': 'Strong privacy: the noise is about 10 on average, much more than the difference of 1 between the two counts.',
-  'epsilon-one': 'Middle setting: the noise is about 1 on average, as large as the difference between the two counts.',
+  'epsilon-tenth': 'Strong privacy: the noise is on average about 10 away from 0, up or down, much more than the difference of 1 between the two counts.',
+  'epsilon-one': 'Middle setting: the noise is on average about 1 away from 0, up or down, as large as the difference between the two counts.',
   'epsilon-five': 'Weak privacy: the noise is 0 in about 99 of 100 games.',
 };
 

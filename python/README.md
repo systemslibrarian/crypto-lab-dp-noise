@@ -25,8 +25,8 @@ proportional to `e^(−ε·|z|)` (discrete-Laplace noise).
 
 | `--mode` | Name on the page | Noise |
 | --- | --- | --- |
-| `epsilon-tenth` | Strong: ε = 1/10 | about 10 on average |
-| `epsilon-one` (default) | Middle: ε = 1 | about 1 on average |
+| `epsilon-tenth` | Strong: ε = 1/10 | on average about 10 away from 0, up or down |
+| `epsilon-one` (default) | Middle: ε = 1 | on average about 1 away from 0, up or down |
 | `epsilon-five` | Weak: ε = 5 | 0 in about 99 of 100 games |
 
 Write `def adversary(oracle) -> int:`. Your program may call
@@ -50,9 +50,10 @@ These are the page's rules:
   `challenge`, and nothing else; the hidden bit and the noise stay in the
   process of `run_game.py`.
 - A second `challenge` call or any argument other than `None` stops the whole
-  batch with a message, even when your program catches the error. So do an
-  answer other than 0 or 1, an error that your program does not catch, and
-  more than 4 seconds in one game. Such a game is never counted as a loss.
+  batch with a message, even when your program catches the error. An answer
+  other than 0 or 1, an error that your program does not catch, and more than
+  4 seconds in one game also stop the whole batch. Such a game is never
+  counted as a loss.
 - Your program runs again for each game, with a new hidden bit and new
   noise.
 
