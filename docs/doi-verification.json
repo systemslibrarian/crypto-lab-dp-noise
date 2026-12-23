@@ -1,0 +1,132 @@
+{
+  "checkedUtc": "2026-12-23",
+  "scope": "Bibliographic checks for every DOI in src/reading.json: the DOI resolves in OpenAlex, and its title, year and first author match the Master Catalog row where the paper is in the catalog. The PMLR entry has no DOI and is not listed. No change to the mechanisms, the attack exercises or the research claims.",
+  "records": [
+    {
+      "doi": "10.1561/0400000042",
+      "title": "The Algorithmic Foundations of Differential Privacy",
+      "authors": [
+        "Cynthia Dwork",
+        "Aaron Roth"
+      ],
+      "year": 2014,
+      "venue": "Foundations and Trends® in Theoretical Computer Science",
+      "publisher": "Now Publishers",
+      "pages": "211-487",
+      "catalogId": null,
+      "catalogNote": "Not in the Master Catalog; title, year 2014 and first author Cynthia Dwork checked against OpenAlex only.",
+      "citation": "Cynthia Dwork and Aaron Roth, “The Algorithmic Foundations of Differential Privacy,” Foundations and Trends® in Theoretical Computer Science, vol. 9, nos. 3–4, 2014, pp. 211–487.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1561/0400000042",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/11681878_14",
+      "title": "Calibrating Noise to Sensitivity in Private Data Analysis",
+      "authors": [
+        "Cynthia Dwork",
+        "Frank McSherry",
+        "Kobbi Nissim",
+        "Adam Davison Smith"
+      ],
+      "year": 2006,
+      "venue": "Lecture notes in computer science",
+      "publisher": "Springer Science+Business Media",
+      "pages": "265-284",
+      "catalogId": "CL16776",
+      "catalogNote": "Title, year 2006 and first author Cynthia Dwork match Master Catalog row CL16776.",
+      "abstractNote": "OpenAlex has no abstract for this paper; its OpenAlex keywords include \"privacy-preserving data analysis\", \"differential privacy\", \"noise calibration\", \"statistical databases\". The note keeps to the title, those keywords and what this page itself does.",
+      "citation": "Cynthia Dwork, Frank McSherry, Kobbi Nissim and Adam Smith, “Calibrating Noise to Sensitivity in Private Data Analysis,” Theory of Cryptography (TCC 2006), Lecture Notes in Computer Science, 2006, pp. 265–284.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/11681878_14",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1145/1401890.1401926",
+      "title": "Composition attacks and auxiliary information in data privacy",
+      "authors": [
+        "Srivatsava Ranjit Ganta",
+        "Shiva Prasad Kasiviswanathan",
+        "Adam Davison Smith"
+      ],
+      "year": 2008,
+      "venue": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
+      "publisher": "Association for Computing Machinery",
+      "pages": "265-273",
+      "catalogId": null,
+      "catalogNote": "Not in the Master Catalog; title, year 2008 and first author Srivatsava Ranjit Ganta checked against OpenAlex only. The page already cites this paper in the Exhibit 1 intersection card.",
+      "citation": "Srivatsava Ranjit Ganta, Shiva Prasad Kasiviswanathan and Adam Smith, “Composition attacks and auxiliary information in data privacy,” Proceedings of the 14th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD 2008), 2008, pp. 265–273.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1401890.1401926",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1145/2382196.2382264",
+      "title": "On significance of the least significant bits for differential privacy",
+      "authors": [
+        "Ilya Mironov"
+      ],
+      "year": 2012,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "publisher": "Association for Computing Machinery",
+      "pages": "650-661",
+      "catalogId": "CL21845",
+      "catalogNote": "Title, year 2012 and first author Ilya Mironov match Master Catalog row CL21845.",
+      "citation": "Ilya Mironov, “On significance of the least significant bits for differential privacy,” Proceedings of the 2012 ACM Conference on Computer and Communications Security, 2012, pp. 650–661.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2382196.2382264",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1109/sp46214.2022.9833672",
+      "title": "Are We There Yet? Timing and Floating-Point Attacks on Differential Privacy Systems",
+      "authors": [
+        "Jiankai Jin",
+        "Eleanor McMurtry",
+        "Benjamin I. P. Rubinstein",
+        "Olga Ohrimenko"
+      ],
+      "year": 2022,
+      "venue": "IEEE Symposium on Security and Privacy (S&P)",
+      "publisher": "IEEE Computer Society",
+      "pages": "473-488",
+      "catalogId": "CL27601",
+      "catalogNote": "Title, year 2022 and first author Jiankai Jin match Master Catalog row CL27601.",
+      "citation": "Jiankai Jin, Eleanor McMurtry, Benjamin I. P. Rubinstein and Olga Ohrimenko, “Are We There Yet? Timing and Floating-Point Attacks on Differential Privacy Systems,” 2022 IEEE Symposium on Security and Privacy (SP), 2022, pp. 473–488.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp46214.2022.9833672",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.48550/arxiv.1808.10410",
+      "title": "The Bounded Laplace Mechanism in Differential Privacy",
+      "authors": [
+        "Naoise Holohan",
+        "Spiros Antonatos",
+        "Stefano Braghin",
+        "Pól Mac Aonghusa"
+      ],
+      "year": 2019,
+      "venue": "Journal of Privacy and Confidentiality",
+      "publisher": "Society for Privacy and Confidentiality Research",
+      "catalogId": "ARX-1808.10410v1",
+      "catalogNote": "Title, year 2018 and first author Naoise Holohan match Master Catalog row ARX-1808.10410v1.",
+      "publishedVersionNote": "OpenAlex merges this arXiv DOI with the journal version, doi:10.29012/jpc.715 (Journal of Privacy and Confidentiality, vol. 10, no. 1, 2019). The entry keeps the arXiv DOI it was reviewed under, because its note cites section numbers of that version.",
+      "citation": "Naoise Holohan, Spiros Antonatos, Stefano Braghin and Pól Mac Aonghusa, “The Bounded Laplace Mechanism in Differential Privacy,” arXiv, 2018.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arxiv.1808.10410",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.29012/jpc.784",
+      "title": "Discrete Gaussian for Differential Privacy",
+      "authors": [
+        "Clément Louis Canonne",
+        "Gautam Kamath",
+        "Thomas Steinke"
+      ],
+      "year": 2022,
+      "venue": "Journal of Privacy and Confidentiality",
+      "publisher": "Society for Privacy and Confidentiality Research",
+      "catalogId": null,
+      "catalogNote": "Not in the Master Catalog; title, year 2022 and first author Clément Canonne checked against OpenAlex only.",
+      "citation": "Clement Canonne, Gautam Kamath and Thomas Steinke, “Discrete Gaussian for Differential Privacy,” Journal of Privacy and Confidentiality, vol. 12, no. 1, 2022.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.29012/jpc.784",
+      "checkedUtc": "2026-12-23"
+    }
+  ]
+}

@@ -915,15 +915,38 @@
 
     </main>
 
-    <section class="section shell" id="lecture-reading" aria-label="Further reading"></section>
+    <!-- BEGIN GENERATED FURTHER READING -->
+
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Definition and guarantee, Neighboring-world guessing, Challenge.</strong> Cynthia Dwork and Aaron Roth, “The Algorithmic Foundations of Differential Privacy,” Foundations and Trends® in Theoretical Computer Science, vol. 9, nos. 3–4, 2014, pp. 211–487. <a href="https://doi.org/10.1561/0400000042" target="_blank" rel="noopener noreferrer">doi:10.1561/0400000042</a>. Definition and guarantee: The formal neighboring-database definition and the classical Laplace and Gaussian mechanism theorems support the guarantee and dial exhibits. Neighboring-world guessing: The privacy-loss interpretation supplies the likelihood-ratio bound behind the neighboring-world guessing ceiling. Challenge: Read the definition of differential privacy for neighboring databases and the likelihood ratio between them. Use them to find the best guessing rule and its success rate.</li>
+      <li><strong>Mechanism and usefulness dial.</strong> Cynthia Dwork, Frank McSherry, Kobbi Nissim and Adam Smith, “Calibrating Noise to Sensitivity in Private Data Analysis,” Theory of Cryptography (TCC 2006), Lecture Notes in Computer Science, 2006, pp. 265–284. <a href="https://doi.org/10.1007/11681878_14" target="_blank" rel="noopener noreferrer">doi:10.1007/11681878_14</a>. Mechanism and usefulness dial: The 2006 paper whose title states the rule the dial runs on, calibrating the added noise to the sensitivity of the query, which is why b = Δ/ε makes the total payroll far noisier than the headcount at the same ε.</li>
+      <li><strong>Release criteria and the intersection attack.</strong> Srivatsava Ranjit Ganta, Shiva Prasad Kasiviswanathan and Adam Smith, “Composition attacks and auxiliary information in data privacy,” Proceedings of the 14th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD 2008), 2008, pp. 265–273. <a href="https://doi.org/10.1145/1401890.1401926" target="_blank" rel="noopener noreferrer">doi:10.1145/1401890.1401926</a>. Release criteria and the intersection attack: Shows that independent anonymized releases about overlapping populations can be combined to breach privacy for k-anonymity and several of its variants, and proves that differential privacy resists such composition attacks; Exhibit 1 runs one such attack on two compliant releases of the same sixteen people.</li>
+      <li><strong>Mechanism and usefulness dial, What this demo does and does not prove.</strong> Ilya Mironov, “On significance of the least significant bits for differential privacy,” Proceedings of the 2012 ACM Conference on Computer and Communications Security, 2012, pp. 650–661. <a href="https://doi.org/10.1145/2382196.2382264" target="_blank" rel="noopener noreferrer">doi:10.1145/2382196.2382264</a>. Mechanism and usefulness dial: Sections 3–5 show how floating-point sampling artifacts can disclose information even when the ideal continuous distribution has the desired guarantee. What this demo does and does not prove: The attack is the reason the page labels its textbook floating-point option as an illustration rather than an exact implementation claim.</li>
+      <li><strong>Mechanism and usefulness dial, What this demo does and does not prove.</strong> Jiankai Jin, Eleanor McMurtry, Benjamin I. P. Rubinstein and Olga Ohrimenko, “Are We There Yet? Timing and Floating-Point Attacks on Differential Privacy Systems,” 2022 IEEE Symposium on Security and Privacy (SP), 2022, pp. 473–488. <a href="https://doi.org/10.1109/sp46214.2022.9833672" target="_blank" rel="noopener noreferrer">doi:10.1109/sp46214.2022.9833672</a>. Mechanism and usefulness dial: Carries Mironov’s floating-point attack over to the Gaussian mechanism, then shows that discrete Laplace and Gaussian samplers, the kind the dial uses by default, can reveal the size of their noise through the time a draw takes. What this demo does and does not prove: That timing channel is one of those the “Not production” card says this page ignores and a real deployment must close.</li>
+      <li><strong>Mechanism and usefulness dial, What this demo does and does not prove.</strong> Naoise Holohan, Spiros Antonatos, Stefano Braghin and Pól Mac Aonghusa, “The Bounded Laplace Mechanism in Differential Privacy,” arXiv, 2018. <a href="https://doi.org/10.48550/arxiv.1808.10410" target="_blank" rel="noopener noreferrer">doi:10.48550/arxiv.1808.10410</a>. Mechanism and usefulness dial: Sections 3–4 derive the normalization correction needed when Laplace noise is bounded rather than merely clipped or resampled without analysis. What this demo does and does not prove: The bounded mechanism is a distinct analyzed distribution; it must not be conflated with clipping or with the sampler’s implausible-run tripwire.</li>
+      <li><strong>Mechanism and usefulness dial, Challenge.</strong> Clement Canonne, Gautam Kamath and Thomas Steinke, “Discrete Gaussian for Differential Privacy,” Journal of Privacy and Confidentiality, vol. 12, no. 1, 2022. <a href="https://doi.org/10.29012/jpc.784" target="_blank" rel="noopener noreferrer">doi:10.29012/jpc.784</a>. Mechanism and usefulness dial: Algorithms 1–3 and the privacy analysis motivate exact discrete sampling and the separate accounting caveat stated by this lab. Challenge: Exact sampling with whole numbers only: the reason this Challenge draws its noise with integer coin flips and never from a floating-point random number.</li>
+      <li><strong>Mechanism and usefulness dial, What this demo does and does not prove.</strong> Borja Balle and Yu-Xiang Wang, “Improving the Gaussian Mechanism for Differential Privacy: Analytical Calibration and Optimal Denoising,” Proceedings of the 35th International Conference on Machine Learning, 2018, pp. 394–403. <a href="https://proceedings.mlr.press/v80/balle18a.html" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Mechanism and usefulness dial: Theorem 8 and Algorithm 1 give the analytical Gaussian calibration used for the displayed continuous reference mechanism. What this demo does and does not prove: The paper analyzes the continuous Gaussian mechanism, matching the page’s warning that its discrete cross-check is not a new proof of discrete accounting.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+    <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-silent-tally/">Silent Tally</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-blind-oracle/">Blind Oracle</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-ckks-lab/">CKKS Lab</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
       <footer class="scripture-footer shell">
-        <p>
-          Related demos:
-          <a href="https://systemslibrarian.github.io/crypto-lab-silent-tally/">crypto-lab-silent-tally</a> ·
-          <a href="https://systemslibrarian.github.io/crypto-lab-blind-oracle/">crypto-lab-blind-oracle</a> ·
-          <a href="https://systemslibrarian.github.io/crypto-lab-ckks-lab/">crypto-lab-ckks-lab</a>
-        </p>
         <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
       </footer>
     <script type="module" src="/src/main.ts"></script>

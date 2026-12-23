@@ -1,6 +1,5 @@
 import 'crypto-lab-hidden-bit/experiments/style.css';
 import './style.css';
-import { readingSectionMarkup } from './reading';
 import { mountDpNoiseChallenge } from './student-challenge';
 import { initBounds } from './ui/bounds';
 import { initBudget } from './ui/budget';
@@ -43,12 +42,6 @@ initExit();
 initLink();
 
 mountDpNoiseChallenge(document.getElementById('challenge') as HTMLElement);
-
-const reading = document.getElementById('lecture-reading');
-if (reading) {
-  const fragment = new DOMParser().parseFromString(`<body>${readingSectionMarkup()}</body>`, 'text/html');
-  reading.replaceChildren(...Array.from(fragment.body.childNodes));
-}
 
 const challengeHashes = new Set(['#challenge', '#student-adversary', '#attack-challenge']);
 function activateChallengeHash(): void {
