@@ -16,6 +16,7 @@ import { initObjectives } from './ui/objectives';
 import { initPath } from './ui/path';
 import { initPredictions } from './ui/predict';
 import { initRandom } from './ui/random';
+import { initStrip } from './ui/strip';
 import { initTeaching } from './ui/teaching';
 
 // Order matters in exactly two places. `initRandom` must be subscribed before
@@ -40,6 +41,7 @@ initDeployments();
 initGeo();
 initExit();
 initLink();
+initStrip();
 
 mountDpNoiseChallenge(document.getElementById('challenge') as HTMLElement);
 
