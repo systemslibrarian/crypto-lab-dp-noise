@@ -151,6 +151,8 @@ test.describe.serial('shared Python Challenge', () => {
   });
 
   test('the page decides every answer in python/fixtures/answers.json as the kit does', async ({ page }) => {
+    // One batch for each of the 15 listed answers: more time than a test with one or two batches.
+    test.setTimeout(600_000);
     await enter(page);
     await select(page, 'epsilon-five');
     for (const entry of answers.cases) {
